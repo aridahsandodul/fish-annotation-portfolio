@@ -1,4 +1,4 @@
-SCREENSHOTS - index. Last updated 5 September 2026.
+SCREENSHOTS - index. Last updated 9 December 2026 (instance numbers replaced by descriptions).
 
 Every file is named for what it PROVES, not for when it was taken. The 13 CVAT
 files were called Screenshot_1..13 until 5 September; they were opened one by
@@ -23,11 +23,11 @@ THE CROSS-PLATFORM SET - polygon work in four platforms
 SKELETON SUPPORT - the finding that splits the five platforms in two
 --------------------------------------------------------------------------------
   cvat_keypoint_skeleton_five_landmarks_linked.jpg
-        FISH_KEYPOINT 29. Five landmarks WITH CONNECTING LINES and a single
+        One fish_keypoint skeleton: five landmarks WITH CONNECTING LINES and a single
         parent object carrying the three attributes. This is what a native
         skeleton type looks like.
   cvat_keypoint_skeleton_with_context_object.jpg
-        Same, with CONTEXT_OBJECT 22 in frame.
+        Same, with a context_object in frame.
   supervisely_B_keypoints.jpg
         Supervisely's equivalent.
   cvat_B_keypoints.jpg
@@ -47,7 +47,7 @@ PER-INSTANCE ATTRIBUTES - proved differently on each platform
 --------------------------------------------------------------------------------
   cvat_bbox_attributes_per_instance_bbox4.jpg
   cvat_bbox_attributes_per_instance_bbox2.jpg
-        FISH_BBOX 4 and 2, each carrying its own orientation / visibility /
+        Two fish_bbox instances, one per file, each carrying its own orientation / visibility /
         posture on the canvas.
 
   labelbox_instance_attributes_scope_index.jpg
@@ -57,8 +57,8 @@ PER-INSTANCE ATTRIBUTES - proved differently on each platform
         would have proved nothing. This is scope=INDEX rendering per-instance.
 
   labelstudio_A_polygon_vertices.jpg  +  labelstudio_B_whenlabelvalue_scoping.jpg
-        THESE TWO ONLY WORK AS A PAIR. A shows fish_polygon 1 with Choices
-        lateral / full / straight. B shows context_object 4 selected in the
+        THESE TWO ONLY WORK AS A PAIR. A shows a fish_polygon with Choices
+        lateral / full / straight. B shows a context_object selected in the
         same project with the same config and ZERO Choices, only geometry.
         Together they demonstrate whenLabelValue scoping. Label Studio is the
         only platform in the set that reaches per-instance scoping through
@@ -74,12 +74,12 @@ EDGE CASES - these correspond to entries in edge_case_log.md
         construction; the rounded blur has no long axis and reads
         indeterminate. Same frame, adjacent, different values.
   cvat_edgecase_lateral_58x63_vs_axial_31x71.jpg
-        FISH_BBOX 3 (58.6x63.0) has a readable body line and stays lateral;
-        FISH_BBOX 7 (31.6x71.0) stays axial. Size is not what decides it.
+        The 58.6x63.0 px fish_bbox has a readable body line and stays lateral;
+        the 31.6x71.0 px fish_bbox stays axial. Size is not what decides it.
   cvat_bbox_smallest_instance_31x71px.jpg
         The smallest annotated instance in the run, zoomed.
   cvat_polygon_visibility_partial_vs_full.jpg
-        FISH_POLYGON 12 (visibility: partial) beside 15 (visibility: full).
+        A fish_polygon with visibility: partial beside one with visibility: full.
   cvat_below_threshold_candidate_blurred_fish.jpg
   cvat_below_threshold_candidate_unresolvable_blob.jpg
         UNANNOTATED ON PURPOSE. Recognisably fish, above the size floor, and
@@ -92,13 +92,13 @@ EDGE CASES - these correspond to entries in edge_case_log.md
 CONTEXT_OBJECT and platform behaviour
 --------------------------------------------------------------------------------
   cvat_context_object_measuring_bar_720x350.jpg
-        CONTEXT_OBJECT 9. A diagonal bar in an axis-aligned box is mostly
+        The context_object box on the measuring bar. A diagonal bar in an axis-aligned box is mostly
         empty water. Nothing is wrong with it; it is what a bbox does to a
         diagonal object, and it is worth knowing before a reviewer asks.
   cvat_context_object_scale_bar_polyline.jpg
-        CONTEXT_OBJECT 38 on the scale bar.
+        A context_object polyline on the scale bar.
   cvat_polygon_dense_vertices_polygon13.jpg
-        FISH_POLYGON 13, dense vertices around fins. Best single view of
+        A fish_polygon with dense vertices around the fins. Best single view of
         boundary work in the run.
   labelbox_review_grouped_counts.jpg
         Labelbox's review view groups objects by class with a count -

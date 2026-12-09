@@ -48,8 +48,8 @@ A frame's assigned type never requires a geometrically meaningless annotation. W
 
 ## Classes
 
-**1. fish** — any individual fish identifiable as a fish by shape or silhouette.
-**2. context_object** — **human-introduced objects only**: netting, cage structure, feed pellets or clouds, equipment, instruments, measurement markers and scale bars.
+**1. fish** — any individual fish identifiable as a fish by shape or silhouette. The delivered schema carries it as four labels, one per geometry: `fish_bbox`, `fish_polygon`, `fish_mask` and `fish_keypoint` (`SCHEMA_README.md`).
+**2. context_object** — **human-introduced objects only**: equipment, instruments, survey poles, measurement markers and scale bars.
 
 Naturally occurring structure — mangrove root, rock, coral, sediment, vegetation — is background, however prominent it is in the frame. The criterion is *did a person put it there*, not *is it structure*. Where natural structure hides a fish, that is already recorded on the fish as `visibility`; it does not need an object of its own.
 
@@ -63,7 +63,7 @@ Water, light shafts, sediment and bubbles are background. Never labeled.
 
 There are two ways to encode this task, and the choice has consequences worth stating before the rules that follow.
 
-**Compound labels** put the attribute inside the label name, so a project defines labels like `fish_lateral_full_straight` and an annotator picks one. **Classes with attributes** — the design used here — defines one `fish` class and attaches `orientation`, `visibility` and `posture` as separate fields.
+**Compound labels** put the attribute inside the label name, so a project defines labels like `fish_lateral_full_straight` and an annotator picks one. **Classes with attributes** — the design used here — defines one `fish` class (four labels in the delivered schema, one per geometry) and attaches `orientation`, `visibility` and `posture` as separate fields.
 
 Compound labels are faster in production. One selection per object, no second interaction, no attribute panel to open. They also make one error class structurally impossible: **an annotation cannot be missing its attributes, because the attributes are the label.** That is a real safeguard at volume, and it is why high-throughput pipelines often prefer them.
 
@@ -219,9 +219,9 @@ Five points per fish, in this order every time:
 
 If you cannot tell its orientation, cannot judge its visibility, or cannot read its posture, it is below threshold. Do not annotate it, and do not guess at values to make it fit.
 
-This single rule does most of the work on aquaculture footage. A typical sea-cage frame has one or two fish in focus and thirty or more behind them at progressively greater depth and blur. Trying to annotate every discernible shape makes the task unbounded and, worse, produces labels whose attributes are invented rather than observed. A model trained on invented attributes learns noise.
+This single rule does most of the work on underwater footage, where fish farther from the camera lose detail to depth and blur. Trying to annotate every discernible shape makes the task unbounded and, worse, produces labels whose attributes are invented rather than observed. A model trained on invented attributes learns noise.
 
-**Counted and excluded are not the same thing.** A shape known to be a fish but too degraded to carry attributes is **below threshold, and counted**. A shape whose identity cannot be established at all is **excluded, and not counted** — it goes in the log's note column instead. The below-threshold figure is meant to tell a downstream team how much *fish* their model will never learn from; padding it with possible netting, root or sediment makes it useless for that purpose.
+**Counted and excluded are not the same thing.** A shape known to be a fish but too degraded to carry attributes is **below threshold, and counted**. A shape whose identity cannot be established at all is **excluded, and not counted** — it goes in the log's note column instead. The below-threshold figure is meant to tell a downstream team how much *fish* their model will never learn from; padding it with possible root, debris or sediment makes it useless for that purpose.
 
 **Record instead of annotating.** For each image, note the approximate number of below-threshold fish in the edge-case log. That count is useful information about the data — it tells a downstream team what proportion of the frame their model will never learn from — and it takes seconds rather than hours.
 
@@ -241,7 +241,7 @@ The 12 x 12 pixel minimum still applies as a floor. In practice most sub-thresho
 
 **Reflections and shadows.** Never annotated, in any type.
 
-**Overlap with netting.** Net is `context_object`. Fish behind it is still `fish`, with `visibility` set by how much is hidden.
+**Overlap with equipment.** Equipment is `context_object`. A fish behind it is still `fish`, with `visibility` set by how much is hidden.
 
 **Dead or motionless fish.** Annotated normally. Posture recorded as observed. Health assessment is not part of this task.
 
@@ -305,8 +305,8 @@ partial work or a paywall into a completed-run claim.
 | 1.0 | Initial guidelines | Written before annotation began |
 | 2.0 | Licence step, platform-agnostic framing | Multi-platform comparison added |
 | 3.0 | Extended to five platforms, sample fixed at 6 to 8 | Scoped to a single day |
-| 4.0 | Sample raised to 10 images; polygon, keypoint and semantic segmentation added with per-type geometry rules and a fixed image split | Boxes-only portfolio contradicted a resume claiming polygon, keypoint and segmentation experience. Scope now exceeds one day; CVAT and Roboflow prioritised. |
-| 4.1 | Added the annotation threshold: a fish is annotatable only if all three attributes can be assigned with confidence. Blur and dense-school rules rewritten to defer to it. Supervisely added as a sixth planned platform with a proposed SAM2 manual-versus-assisted experiment. Later correction: the tool used in the completed run was ClickSEG. | Sea-cage footage contains far more discernible fish than annotatable ones. Without a threshold the task is unbounded and attributes get invented. Tying inclusion to schema completeness makes the rule self-enforcing and reproducible between annotators. |
+| 4.0 | Sample raised to 10 images; polygon, keypoint and semantic segmentation added with per-type geometry rules and a fixed image split | The portfolio needed polygon, keypoint and segmentation work beside boxes. Scope now exceeds one day; CVAT and Roboflow prioritised. |
+| 4.1 | Added the annotation threshold: a fish is annotatable only if all three attributes can be assigned with confidence. Blur and dense-school rules rewritten to defer to it. Supervisely added as a sixth planned platform with a proposed SAM2 manual-versus-assisted experiment. Later correction: the tool used in the completed run was ClickSEG. | Underwater footage can contain far more discernible fish than annotatable ones. Without a threshold the task is unbounded and attributes get invented. Tying inclusion to schema completeness makes the rule self-enforcing and reproducible between annotators. |
 | 4.2 | Added the schema design section: rationale for classes-with-attributes over compound labels, and the error tradeoff each design implies | A schema determines which errors are structurally possible. Compound labels make missing attributes impossible but make drift harder to measure directly because values are encoded in class names; separable attributes invert that. The choice needed stating, since the verification pass and the threshold rule both follow from it. |
 | 4.3 | Split responsibility between `orientation` and `visibility`: a part hidden by the fish's own pose belongs to `orientation`, a part hidden by an external occluder or the frame edge belongs to `visibility`. Added the lateral-plus-no-head consistency check, and the rationale for a four-value orientation vocabulary. | Raised as edge case 1 on the first annotated instance. v4.2 never said which attribute owned "head not visible", so two annotators could reasonably record the same fish as `visibility: full` and `visibility: partial`. That is a definition gap, not an annotator error. |
 | 4.4 | `orientation: axial` now implies `posture: indeterminate`, as a checkable constraint rather than a judgment call. Silhouette proportions admitted as evidence for orientation where surface detail is unreadable. Separated "below threshold and counted" from "identity unestablished and excluded". | All three came out of frame 01_bbox during the CVAT baseline run, logged as edge cases 2 to 4. The first was found by noticing that 7 of 7 instances carried the tool's default posture value. The second was a rule already being applied consistently but never written down, which is the kind of gap that only shows up between two annotators. The third was a counting question the threshold rule had not anticipated. |

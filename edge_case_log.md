@@ -1,15 +1,13 @@
 # Edge Cases — Fish Annotation Portfolio
 
 **Project:** Fish detection, behaviour and morphology
-**Guidelines:** v4.3 at the time these were raised; the guidelines are now at **v5.3**, and nine of
-the revisions between the two were made in response to the entries below.
+**Guidelines:** v4.3 at the time these were raised; the image guidelines are now at **v5.3** (a v5.4 wording is proposed in entry 13), and nine of
+the revisions between the two were made in response to the entries below. The video run is documented under video guidelines v6.0, with v6.1 guidance proposed.
 **Dataset:** UnderWater Fish Detection (Roboflow Universe), CC BY 4.0
 **Raised by:** Arid Ahsan Dodul
 **Date:** 4 August 2026 — CVAT baseline run
 
 Questions raised during production. Each one is something the guidelines don't answer cleanly, or answer in a way that doesn't survive contact with the actual image. Where there is no reviewer to escalate to, I have made the call myself and marked it as a pending decision so it can be overruled later.
-
-Fill these in **as they come up**, not at the end of the batch.
 
 ---
 
@@ -72,7 +70,7 @@ Fill these in **as they come up**, not at the end of the batch.
 | ![](ScreenShots/cvat_context_object_measuring_bar_720x350.jpg) |
 | *02_bbox — `CONTEXT_OBJECT 9`, the survey pole and scale bar. Every pneumatophore around it is natural structure and deliberately unannotated.* |
 | **Image:** 02_bbox.jpg — `context_object`, and by implication every frame in the set |
-| **Question:** Frames 1 and 2 are both full of mangrove root. In frame 2 I labelled the survey pole and its scale bar as `context_object` and labelled none of the roots, and I want to state why before I do it another eight times. The class is defined as "netting, cage structure, feed pellets or clouds, equipment, measurement markers" — every example is something a person put there. Roots are not on the list, but they are structure, they occlude fish, and someone reading the list quickly could reasonably call them structure. Which are they? |
+| **Question:** Frames 1 and 2 are both full of mangrove root. In frame 2 I labelled the survey pole and its scale bar as `context_object` and labelled none of the roots, and I want to state why before I do it another eight times. The class is defined as "equipment, instruments, survey poles, measurement markers and scale bars" — every example is something a person put there. Roots are not on the list, but they are structure, they occlude fish, and someone reading the list quickly could reasonably call them structure. Which are they? |
 | **My read:** Background. The line that makes the class coherent is **human-introduced versus naturally occurring**, not "structure versus not". Everything in the definition is gear. Roots, rocks, sediment and vegetation are the habitat the footage was shot in; labelling them would mean labelling most of the pixels in this dataset for no gain, and would make `context_object` mean two unrelated things at once. Where roots hide a fish, that is already recorded — on the fish, as `visibility`. |
 | **Decision taken:** Natural habitat structure is background and is never annotated. `context_object` covers human-introduced objects only. Applied retroactively to frame 1, which has heavy root cover and correctly carries no `context_object` instances. |
 | **Guideline gap?** **Yes.** v4.4 gives `context_object` by example rather than by principle, and the examples happen to be uniformly artificial without ever saying that is the criterion. On mangrove and reef footage that is a coin flip. Proposed for v4.5: *"`context_object` covers human-introduced objects only — gear, structure, instruments, markers. Naturally occurring structure such as roots, rock, coral or vegetation is background, however prominent. Where natural structure hides a fish, that is recorded on the fish as `visibility`, not as a separate object."* |
@@ -196,7 +194,9 @@ Fill these in **as they come up**, not at the end of the batch.
 
 ---
 
-### Two worked examples
+### Two worked examples, as illustrations
+
+*Marked 9 December 2026: these illustrate the decision format. The delivered data carries no `heavy_occlusion` value (see Unused attribute values, below), so Example A records no delivered annotation, and Example B is unchecked against the 02_bbox export, which holds one annotatable fish.*
 
 | **Example A** |
 | :---- |
@@ -270,19 +270,19 @@ This is worth stating rather than silently working around, because a log that ci
 
 Per the threshold rule, fish that can't carry all three attributes aren't annotated. Count them instead. This tells a downstream team what share of each frame their model will never learn from.
 
-**Two different exclusions, and only one belongs in this column.** A shape known to be a fish but unreadable is below threshold and is counted. A shape whose identity cannot be established is not counted, because this figure is meant to tell a downstream team how much *fish* their model will never learn from — mixing in possible netting or root makes it unusable for that. Where the second kind occurs, it goes in the Note column instead.
+**Two different exclusions, and only one belongs in this column.** A shape known to be a fish but unreadable is below threshold and is counted. A shape whose identity cannot be established is not counted, because this figure is meant to tell a downstream team how much *fish* their model will never learn from — mixing in possible debris or root makes it unusable for that. Where the second kind occurs, it goes in the Note column instead.
 
 | Image | Annotated | Below threshold (approx) | Note |
 |---|---|---|---|
 | 01_bbox | 7 | 2 | Both below-threshold shapes are recognisably fish but sit too deep in the water column to carry orientation or posture. A brownish object on the substrate was examined and identified as **rock with surface reflection** — background, nothing recorded. A third shape at the right frame border is **excluded rather than counted**: I could not establish it is a fish at all, and counting shapes of uncertain identity would inflate this column with structure. |
 | 02_bbox | 1 | 0 | Sparse frame: one annotatable fish, one `context_object` (survey pole and scale bar). Dense pneumatophore cover throughout, all background per entry 5. One small pale shape on the substrate examined at zoom and identified as debris, so background rather than an exclusion — nothing to record. |
 | 03_bbox | 1 | 0 | One large, sharp `lateral` instance — the clearest fish in the set. One dark mass below it examined at zoom and identified as rock. Background beyond the substrate is a uniform turbid wall and fails threshold on sight; nothing there is countable as fish. One `context_object`: survey pole and scale bar boxed as a single assembly, matching frame 2. They are one instrument, and splitting them would have made the two frames inconsistent for no gain. |
-| 04_polygon | 4 | 2 | Four polygons: the large *Caranx*, the smaller fish ahead of it, and two faint instances deeper in the column, both traced at adjusted gamma and both carrying `posture: indeterminate` (entries 2 and 12). A further dark rounded shape on the right of the frame was examined at adjusted gamma and **excluded rather than counted** — no fin, tail, eye or body line, so its identity as a fish was never established. Two excluded for **different** reasons and counted separately — the fish behind the *Caranx* under the boundary-ownership test (entry 7, occluder-dominated), and the featureless patch under the resolvable-boundary rule (entry 8, blur). Neither was a confidence failure in the original sense. Adjust the count if further faint shapes were tallied. |
+| 04_polygon | 4 | 2 | Four polygons: the large *Caranx*, the smaller fish ahead of it, and two faint instances deeper in the column, both traced at adjusted gamma and both carrying `posture: indeterminate` (entries 2 and 12). A further dark rounded shape on the right of the frame was examined at adjusted gamma and **excluded rather than counted** — no fin, tail, eye or body line, so its identity as a fish was never established. Two excluded for **different** reasons and counted separately — the fish behind the *Caranx* under the boundary-ownership test (entry 7, occluder-dominated), and the featureless patch under the resolvable-boundary rule (entry 8, blur). Neither was a confidence failure in the original sense. |
 | 05_polygon | 3 | 0 | Three fish: the truncated jack at right, and the two mutually occluding bream at centre and left. **No instance in this frame is `visibility: full`**, for three distinct reasons: the jack truncated at the right frame edge, the two bream mutually occluding. The left bream's rear boundary follows the occluder for roughly a quarter of its outline and passes the ownership test. One `context_object`: yellow survey pole, its clamp, and the light head, traced as one assembly — same treatment as the pole and scale bar in frames 2 and 3. |
 | 06_polygon | 1 | 0 | Single *Acanthopagrus*, clean and unoccluded — the second of the two water-fraction measurements. One `context_object`: yellow pole, clamp and light head as one assembly. Measurement bounding box deleted after export. |
 | 07_keypoint | 1 | 0 | Single *Acanthopagrus*, five-point skeleton, all landmarks visible and none inferred. The caudal fin sits dark against a dark background and `tail_fork` was initially placed on the peduncle; corrected after tracing the fin outline to locate the notch. One `context_object`: pole and light bar as a polygon, truncated at the lower frame edge — the first frame where the context object does **not** follow the frame's assigned type (entry 9). Right side of the frame is turbid and holds nothing countable. |
 | 08_keypoint | 1 | 0 | Single *Acanthopagrus* over rock, the best-lit fish in the set. Five landmarks, none inferred, none occluded. `dorsal_origin` and `pelvic_origin` each required correction — see entry 10; the final `pelvic_origin` placement is accepted on the annotator's judgment at full zoom and was not independently verifiable at review resolution. One `context_object`: pole and scale bar, polygon per entry 9. |
-| 09_segmentation | 1 | 0 | Single *Acanthopagrus* against rock. **Manual mask, 11 min 41 s — first segmentation ever attempted**, after a familiarisation pass on 03_bbox that was deleted. Costliest regions were the dark dorsal edge against dark rock, and the fin margins; both were treated consistently rather than perfected, on the grounds that an unrepeatable edge is not precision. One `context_object`: pole and scale bar, polygon per entries 9 and 11. |
+| 09_segmentation | 1 | 0 | Single *Acanthopagrus* against rock. **Manual mask, 11 min 41 s, the first segmentation in this portfolio**, after a familiarisation pass on 03_bbox that was deleted. Costliest regions were the dark dorsal edge against dark rock, and the fin margins; both were treated consistently rather than perfected, on the grounds that an unrepeatable edge is not precision. One `context_object`: pole and scale bar, polygon per entries 9 and 11. |
 | 10_segmentation | 1 | 0 | Single fish against pale substrate — the easy frame, and the reason the cross-frame speed comparison was discarded in favour of running SAM on 09 as well. **SAM 3 one-shot, 52 s, no corrections identified.** One `context_object`: pole, clamp and light head. |
 
 ---
@@ -297,18 +297,18 @@ Verification was performed against exports. Unknowns remain explicit.
 | Counts | 10 images, 30 records | 5 images, 14 records | 10 images, 30 objects | 10 images, 37 regions | 10 images, 37 normalized objects |
 | Cross-attribute constraint | 0 violations | n/a | 0 violations | 0 violations | 0 axial-plus-straight violations |
 | Keypoint completeness | 2 skeletons, 10 landmarks | not run | 2 graphs, 10 named nodes | 10 flat landmarks; transient duplicate/missing identity corrected before final export | 10 flat landmarks; identity complete, grouping unavailable |
-| Export fidelity | Datumaro complete; COCO drops 2 skeletons | Geometry complete; 6 package defects | Native export complete | Native export complete | NDJSON complete against normalized CVAT counts; two masks downloaded locally |
+| Export fidelity | Datumaro complete; COCO drops 2 skeletons | Geometry complete; 5 package defects | Native export complete | Native export complete | NDJSON complete against normalized CVAT counts; two masks downloaded locally |
 | Export freshness | Stale cache observed | Export cache not observed; public page was stale | No stale output observed across 5 exports; absence not proved | One export only, untested | One export only; caching untested |
 
 ### CVAT verification notes
 
-**Final delivered state: 22 fish instances, 8 context objects, 30 annotations across 10 frames.** All eight checks below were run in code against the delivered Datumaro export — not by eye.
+**Final delivered state: 22 fish instances, 8 context objects, 30 annotations across 10 frames.** Checks 1 to 5 and the cross-attribute constraint were run in code against the delivered Datumaro export; the `context_object` check below rests on a judgment by eye of which frames hold gear.
 
 > **CORRECTED 29 August 2026.** This paragraph named the private history file `CVAT exports/history/cvat_fish_run_2026-08-06_DATUMARO.zip`, MD5 `dd0da750…`. **The delivered file is `CVAT exports/cvat_fish_run_2026-08-06_FINAL_DATUMARO.zip`, MD5 `d8bdc3b46674363c95dee5a2911740c6`.**
 >
 > **The cited file was not lost. It is retained in the private `CVAT exports/history/` directory**, and the two were diffed annotation by annotation on 29 August. **They differ by exactly one value.** Both hold 30 annotations across 10 images with identical geometry; **one `fish_polygon` on `04_polygon` carries `posture: straight` in the cited export and `posture: indeterminate` in the delivered one.**
 >
-> **That single change is why the distribution below reads `straight 15 / indeterminate 7`. The cited file reads `16 / 6`.** **The published figures describe the delivered artifact, which is correct** - but the paragraph named the wrong file to check them against. **It is also, in all likelihood, the "attribute drift: 1 found, corrected" row of the verification table, caught between two exports and visible now only because both were kept.**
+> **That single change is why the distribution below reads `straight 15 / indeterminate 7`. The cited file reads `16 / 6`.** **The published figures describe the delivered artifact, which is correct** - but the paragraph named the wrong file to check them against. **It is also, in all likelihood, an attribute-drift correction, caught between two exports and visible now only because both were kept.**
 >
 > **The checks were re-run against the delivered file on 29 August and all pass:** 10 images, 30 annotations, 22 fish instances, **0 missing attributes**, **0 cross-attribute violations**, **0 undersized**, class counts `fish_bbox` 9 · `fish_polygon` 8 · `fish_mask` 3 · `fish_keypoint` 2 · `context_object` 8, and the attribute distribution below reproduced exactly.
 
@@ -337,7 +337,7 @@ Final attribute distribution: `orientation` lateral 17 / axial 4 / indeterminate
 
 It found one defect: a **7 x 33 px polygon on 04_polygon**, a sliver of a fish visible on the far side of a root. Deleted — it fell below the 12 px floor, and it could not be merged with its parent instance because a polygon is a single closed ring and an instance split in two by an occluder needs two.
 
-**Skeleton cross-check — raised and cleared.** The two skeletons place `dorsal_origin` at 48.8% and 65.8% of body length from the tail, and put the eye at 7% and 18% of body length from the snout. The measure is direction-normalised, so facing direction does not explain it. Both fish were re-examined at raised brightness: `snout` sits on the head in both, and no landmark is displaced. **The cause is morphology** — 07 is an elongate fish, 08 a deep-bodied sparid — and the schema has no species field to make that legible. Recorded because a numeric flag that is investigated and cleared is a result, not a non-event, and because the same 17-point spread in a batch of one species would have been a defect.
+**Skeleton cross-check — raised, cause open.** The two skeletons place `dorsal_origin` at 48.8% and 65.8% of body length from the tail, and put the eye at 7% and 18% of body length from the snout. The measure is direction-normalised, so facing direction does not explain it. Both fish were re-examined at raised brightness: `snout` sits on the head in both, and no landmark is displaced. **Corrected 9 December 2026:** an earlier version put the spread down to morphology, calling 07 an elongate fish and 08 a deep-bodied sparid. Both are *Acanthopagrus palmaris* (`SOURCE_FILENAMES.txt` and the frame table above), one species, so the cause stays open: body angle, size and landmark placement are untested, and the schema has no species or angle field to separate them. By this entry's own test, a 17-point spread within one species counts as a possible defect until a cause is shown. Recorded because an open numeric flag is a result.
 
 **Unused attribute values, stated rather than hidden.**
 
@@ -346,9 +346,7 @@ It found one defect: a **7 x 33 px polygon on 04_polygon**, a sliver of a fish v
 
 An unused schema value looks like an oversight unless the reason is given. One of these has a reason; the other is simply an absence in the data.
 
-**Attribute drift is the row that matters.** It is the error volume produces, it is invisible unless you look for it deliberately, and catching it is the difference between someone who labels and someone who runs quality.
-
-It should also vary between platforms. Tools that constrain attribute values to a fixed list should show near-zero drift; tools with free-text attributes should show more. If that turns out wrong, say so — a disproven expectation is a better finding than a confirmed one.
+**Attribute drift matters most.** It is the error volume produces, it is invisible unless you look for it deliberately, and catching it is the difference between someone who labels and someone who runs quality.
 
 ---
 
@@ -363,9 +361,9 @@ It should also vary between platforms. Tools that constrain attribute values to 
 | Segmentation | 3 masks, including manual/assisted pair | 2 regions drawn as polygons | 3 masks, including manual/assisted pair | 2 masks | 2 masks |
 | Context objects | 8 | 4 | 8 | 8 | 8 |
 | Total records | 30 | 14 | 30 | 37 | 37 normalized objects |
-| Comparable attribute result | baseline | unsupported | 66 of 66; independently 63 of 63 outside supplied frame 03 | 87 of 87 | 57 of 57 required values present; cross-platform value equality not re-derived |
+| Comparable attribute result | baseline | unsupported | 66 of 66; 63 of 63 outside supplied frame 03 | 87 of 87 | 57 of 57 required values present; cross-platform value equality not re-derived |
 | New edge-case effect | 12 initial entries | no new annotation case | entry 13 created from landmark measurement | entry 13 conclusion weakened by third run | Required attributes not enforced; point grouping unavailable; mask URLs require separate delivery |
-| Verification result | complete | complete with 6 package defects | complete | complete; transient landmark error corrected | complete; current verifier parses the retained CVAT Datumaro archive; self-review only |
+| Verification result | complete | complete with 5 package defects | complete | complete; transient landmark error corrected | complete; current verifier parses the retained CVAT Datumaro archive; self-review only |
 | Status | complete | complete | complete | complete | complete |
 
 Across the five completed image-platform runs, the data supports repeatability for the same annotator. It does not measure inter-annotator agreement. The image milestone closed on 7 September 2026. CVAT video completed on 8 September and is documented below. Text closed on 10 September: 22 abstracts, 405 spans. Audio closed on 15 September: 12 clips, 323 regions and 1,185 records.

@@ -12,7 +12,7 @@ Annotation types: bounding box, polygon, keypoint, semantic segmentation
 
 ## Purpose
 
-Label fish and contextual objects in underwater and aquaculture footage so a detection model can learn fish position, orientation, visibility and body morphology. These rules exist so that two annotators working separately produce the same labels on the same image.
+Label fish and contextual objects in underwater and aquaculture footage so a detection model can learn fish position, orientation, visibility and body morphology. These rules define the intended labels. Agreement between annotators was not measured in this solo run.
 
 The rules are written to be applied identically across five completed image platforms and four annotation types. Any rule that depends on a specific tool's interface is a bad rule, and none appear below.
 
@@ -65,11 +65,11 @@ There are two ways to encode this task, and the choice has consequences worth st
 
 **Compound labels** put the attribute inside the label name, so a project defines labels like `fish_lateral_full_straight` and an annotator picks one. **Classes with attributes** — the design used here — defines one `fish` class (four labels in the delivered schema, one per geometry) and attaches `orientation`, `visibility` and `posture` as separate fields.
 
-Compound labels are faster in production. One selection per object, no second interaction, no attribute panel to open. They also make one error class structurally impossible: **an annotation cannot be missing its attributes, because the attributes are the label.** That is a real safeguard at volume, and it is why high-throughput pipelines often prefer them.
+Compound labels encode the selected attribute combination in the label name. This removes separate attribute selections for those fields. Annotation speed and error rates were not compared between the two designs in this portfolio.
 
-The cost is combinatorial. Three attributes with four, three and three values respectively would require 36 labels to express what three fields express here, and every new value multiplies the list again. More importantly for this project, compound labels cannot be queried by attribute after the fact. You cannot ask "did my judgment of `posture` drift between the first image and the last" if `posture` only ever existed as a fragment of a label name.
+With four orientation values, three visibility values and three posture values, enumerating every combination would require 36 compound labels. This project uses separate fields so each attribute is directly available for queries and checks. Querying attributes encoded in compound labels would require parsing the label names.
 
-**This project uses classes with attributes, deliberately, because measuring attribute drift is one of its objectives.** Drift is the characteristic error of high-volume annotation: the same visual situation labeled one way early in a batch and another way late, invisible unless someone looks for it. Detecting it requires attributes that exist as separable fields.
+**This project uses classes with attributes to keep each value directly available for consistency checks.** A compound-label design could support attribute-level checks by parsing its names.
 
 The tradeoff accepted in return is that incomplete annotations become possible. An annotation can now exist with a shape but no `posture` value. That is why "missing attributes" is the first row of the verification pass, and why the annotation threshold is defined in terms of whether all three attributes can be assigned.
 
@@ -93,7 +93,7 @@ Where a platform allows attribute values to be constrained to a fixed list, cons
 
 **A part hidden by the fish's own pose is recorded in `orientation`. `visibility` records only what an external occluder or the frame edge takes away.**
 
-A tail-on fish whose head sits behind its own body is `orientation: axial`, `visibility: full` — nothing is in front of the animal, and the whole animal is in frame. The same fish with a net strut across its flank is `visibility: partial`, whatever its orientation.
+A tail-on fish whose head sits behind its own body is `orientation: axial`, `visibility: full` — nothing is in front of the animal, and the whole animal is in frame. In a hypothetical contrast, the same fish with a survey pole across its flank would have `visibility: partial`, whatever its orientation.
 
 The two attributes answer different questions. `orientation` describes the animal's pose; `visibility` describes what the image failed to capture. Collapsing them makes both unusable — a model cannot learn pose from a field that also encodes occlusion, and cannot learn occlusion from a field that also encodes pose.
 
@@ -124,7 +124,7 @@ This exists because without it two annotators will split the same blurred instan
 
 `orientation` has four values, not six, and the omissions are deliberate.
 
-**No `lateral_left` / `lateral_right`.** Facing direction is a property of the fish's position in the frame, not of the fish. Any horizontal-flip augmentation — standard in every detection training pipeline — silently inverts the label and turns clean data into contradictory data. An attribute that a routine augmentation can falsify should not be in the schema.
+**No `lateral_left` / `lateral_right` in this project.** Facing direction is outside this schema. A horizontal flip would reverse a left/right direction value unless the augmentation also remapped it. This portfolio did not test augmentation pipelines.
 
 **`axial` instead of `head_on` and `tail_on`.** On turbid footage the two are frequently indistinguishable, and a value pair that annotators cannot separate reliably is a drift generator. Collapsing them costs a distinction that is rarely readable and buys agreement between annotators. Where the tail fan or the eyes happen to make the direction obvious, that information is still recoverable from the geometry; it does not need its own field.
 
@@ -135,7 +135,7 @@ This exists because without it two annotators will split the same blurred instan
 ### Bounding box (images 1 to 3)
 
 - Box the full visible extent including fins and tail. Axis-aligned, tight, no padding.
-- **Minimum 12 x 12 pixels.** Smaller is background. Below that size annotators cannot agree, so the rule protects consistency rather than coverage.
+- **Minimum 12 x 12 pixels.** Smaller is background under this project rule. Agreement between annotators at this size was not measured.
 - Overlapping fish get one box each.
 - Fish crossing the frame edge is boxed to the edge; `visibility` records the loss.
 
@@ -225,7 +225,7 @@ This single rule does most of the work on underwater footage, where fish farther
 
 **Record instead of annotating.** For each image, note the approximate number of below-threshold fish in the edge-case log. That count is useful information about the data — it tells a downstream team what proportion of the frame their model will never learn from — and it takes seconds rather than hours.
 
-**Why the threshold sits at the attributes rather than at blur or size:** blur and size are proxies, and proxies need their own thresholds, which need their own judgment calls. Tying inclusion to "can I fill the schema" makes the rule self-enforcing and identical for every annotator. Two people applying it independently reach the same answer.
+**Why the threshold sits at the attributes rather than at blur or size:** inclusion depends on whether the required attributes can be assigned. This defines the intended criterion; agreement between annotators was not measured in this solo run.
 
 The 12 x 12 pixel minimum still applies as a floor. In practice most sub-threshold fish fail the attribute test before they fail the size test.
 

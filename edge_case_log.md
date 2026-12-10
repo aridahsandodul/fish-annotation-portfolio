@@ -233,18 +233,18 @@ Two fish, two frames. Areas computed by shoelace from exported Datumaro vertices
 | Water fraction (tight box) | 51.9% | 31.8% |
 | Box padding over optimal | 0.60% | 0.43% |
 
-### Finding 1 — the wasted area is a property of body plan, not pose
+### Finding 1 - in two near-lateral fish, body plan drove the box-area waste
 
 Both fish are near-lateral and their boxes have almost the same aspect ratio (1.54 and 1.64), so pose is effectively controlled. The gap between them is **twenty percentage points**, and it comes from morphology:
 
 - The **jack** is a streamlined body carrying long thin appendages — a deeply forked caudal whose V is a large void inside the box, plus falcate dorsal and anal lobes that extend the rectangle without adding area.
 - The **bream** is a laterally compressed disc with a shallow caudal fork. A disc fills a rectangle efficiently almost by definition.
 
-**The practical consequence: box-area error is species-dependent.** Anyone estimating length, biomass or condition from bounding-box area across mixed footage cannot apply one correction factor — the bias on carangids is roughly 1.6× the bias on sparids in the same frames, at the same pose. That is the argument for polygons on this data, and it is a sharper one than any single average would have supported.
+**In this two-fish sample, box-area waste differed by about twenty percentage points.** The jack's water fraction was about 1.6 times the bream's. These measurements give a case-specific reason to use polygons for outline-area estimates. Wider species and pose effects remain unmeasured.
 
-### Finding 2 — the box is not the problem
+### Finding 2 - hand-drawn box areas were close to the tight-box areas
 
-Both hand-drawn boxes landed within **0.6% and 0.43%** of the geometrically optimal box, sub-pixel on every edge, drawn independently and on different days. So neither figure reflects careless boxing. The waste is the axis-aligned rectangle being the wrong primitive for these shapes, and no amount of annotator care recovers it. Training an annotator harder fixes the first kind of error and cannot touch the second.
+The hand-drawn box areas exceeded the tight-box areas by **0.60% and 0.43%** (rounded), sub-pixel on every edge, drawn on different days. For these two fish, the axis-aligned rectangles contained **52.2% and 32.1%** water. Careful boxing closed the drawing error; the remaining waste comes from the rectangle's fit to the outline, and more careful boxing leaves it unchanged.
 
 ### Robustness note
 
@@ -428,4 +428,4 @@ Both modalities are closed. [The case studies](MODALITY_CASE_STUDIES.md) documen
 
 The visibility attribute, not CVAT's standard occluded flag, records occlusion in this delivery. Of 762 visible boxes, 162 are full, 387 partial and 213 heavy_occlusion. Three additional records are outside terminators. The declared context_object label has no instances.
 
-A sudden box-size change is a review flag, not proof of a tracking failure: occlusion and frame exits can legitimately shrink visible geometry. Review frames and attributes together. See [video provenance](VIDEO_SOURCE_PROVENANCE.txt).
+A sudden box-size change flags a region for review. Occlusion and frame exits can also shrink visible geometry, so the flag alone leaves the cause open. Review frames and attributes together. See [video provenance](VIDEO_SOURCE_PROVENANCE.txt).

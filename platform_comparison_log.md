@@ -798,7 +798,7 @@ that is the whole of the evidence for it.**
 
 **WHAT THIS ENTRY NOW CLAIMS.** Labelbox has been **operated end to end on this dataset**: schema
 built, data staged, ten images annotated across box, polygon, mask and point, reviewed, exported,
-and the export's per-class and per-image counts checked in code against CVAT's on the same frames. **It sits alongside CVAT,
+and the export's per-class and per-image counts checked in code against CVAT's, after normalizing, on the same frames. **It sits alongside CVAT,
 Roboflow, Supervisely and Label Studio as a platform Arid has used.** It does not claim production
 work, a team workflow, paid delivery, or any feature marked *[untested]* above.
 

@@ -39,7 +39,7 @@ Five independent landmarks replace a grouped skeleton in Label Studio and Labelb
 
 ## Measurements worth reading
 
-- **CVAT, frame 09:** 701 seconds manually versus 74 seconds with SAM 3, a 9.47x speed-up; mask IoU 0.9605.
+- **CVAT, frame 09:** 701 seconds manually versus 74 seconds with SAM 3, a 9.5x (701 / 74 = 9.47) speed-up; mask IoU 0.9605.
 - **Supervisely, frame 09:** 389.83 seconds manually versus 42.10 seconds with ClickSEG, a 9.26x speed-up. On frame 10, ClickSEG covered only 65.1% of the CVAT-assisted mask.
 - **Attribute repeatability:** Supervisely matched 66/66 comparable CVAT values, with three supplied during setup; the rest matched 63/63. Label Studio matched 87/87.
 - **Export fidelity:** CVAT COCO dropped two skeleton records while still advertising the keypoint schema. The Roboflow audit found six defects, including bounding-box area stored as segmentation area.

@@ -297,7 +297,7 @@ Verification was performed against exports. Unknowns remain explicit.
 | Counts | 10 images, 30 records | 5 images, 14 records | 10 images, 30 objects | 10 images, 37 regions | 10 images, 37 normalized objects |
 | Cross-attribute constraint | 0 violations | n/a | 0 violations | 0 violations | 0 axial-plus-straight violations |
 | Keypoint completeness | 2 skeletons, 10 landmarks | not run | 2 graphs, 10 named nodes | 10 flat landmarks; transient duplicate/missing identity corrected before final export | 10 flat landmarks; identity complete, grouping unavailable |
-| Export fidelity | Datumaro complete; COCO drops 2 skeletons | Geometry complete; 5 package defects | Native export complete | Native export complete | NDJSON complete against normalized CVAT counts; two masks downloaded locally |
+| Export fidelity | Datumaro complete; COCO drops 2 skeletons | Geometry complete; 6 package defects, including incorrect area metadata | Native export complete | Native export complete | NDJSON complete against normalized CVAT counts; two masks downloaded locally |
 | Export freshness | Stale cache observed | Export cache not observed; public page was stale | No stale output observed across 5 exports; absence not proved | One export only, untested | One export only; caching untested |
 
 ### CVAT verification notes
@@ -337,7 +337,11 @@ Final attribute distribution: `orientation` lateral 17 / axial 4 / indeterminate
 
 It found one defect: a **7 x 33 px polygon on 04_polygon**, a sliver of a fish visible on the far side of a root. Deleted — it fell below the 12 px floor, and it could not be merged with its parent instance because a polygon is a single closed ring and an instance split in two by an occluder needs two.
 
-**Skeleton cross-check — raised, cause open.** The two skeletons place `dorsal_origin` at 48.8% and 65.8% of body length from the tail, and put the eye at 7% and 18% of body length from the snout. The measure is direction-normalised, so facing direction does not explain it. Both fish were re-examined at raised brightness: `snout` sits on the head in both, and no landmark is displaced. **Corrected 9 December 2026:** an earlier version put the spread down to morphology, calling 07 an elongate fish and 08 a deep-bodied sparid. Both are *Acanthopagrus palmaris* (`SOURCE_FILENAMES.txt` and the frame table above), one species, so the cause stays open: body angle, size and landmark placement are untested, and the schema has no species or angle field to separate them. By this entry's own test, a 17-point spread within one species counts as a possible defect until a cause is shown. Recorded because an open numeric flag is a result.
+**Measurement clarification, proposed 11 December 2026:** Projecting `dorsal_origin` onto each delivered skeleton's snout-to-tail axis places it at **48.41% and 68.18%** from the tail toward the snout, a **19.77 percentage-point** gap. Eye-to-snout Euclidean distance is **6.44% and 18.35%** of snout-to-tail distance. These figures describe the annotated geometry. Body angle and landmark placement remain possible, untested causes. Both source filenames identify *Acanthopagrus palmaris*.
+
+The earlier calculation and 9 December correction below are retained as dated history; this defined calculation supersedes the earlier numeric ratios and gap.
+
+> **Skeleton cross-check - raised, cause open.** The two skeletons place `dorsal_origin` at 48.8% and 65.8% of body length from the tail, and put the eye at 7% and 18% of body length from the snout. The measure is direction-normalised, so facing direction does not explain it. Both fish were re-examined at raised brightness: `snout` sits on the head in both, and no landmark is displaced. **Corrected 9 December 2026:** an earlier version put the spread down to morphology, calling 07 an elongate fish and 08 a deep-bodied sparid. Both are *Acanthopagrus palmaris* (`SOURCE_FILENAMES.txt` and the frame table above), one species, so the cause stays open: body angle, size and landmark placement are untested, and the schema has no species or angle field to separate them. By this entry's own test, a 19.77-point gap within one species counts as a possible defect until a cause is shown. Recorded because an open numeric flag is a result.
 
 **Unused attribute values, stated rather than hidden.**
 
@@ -363,7 +367,7 @@ An unused schema value looks like an oversight unless the reason is given. One o
 | Total records | 30 | 14 | 30 | 37 | 37 normalized objects |
 | Comparable attribute result | baseline | unsupported | 66 of 66; 63 of 63 outside supplied frame 03 | 87 of 87 | 57 of 57 required values present; cross-platform value equality not re-derived |
 | New edge-case effect | 12 initial entries | no new annotation case | entry 13 created from landmark measurement | entry 13 conclusion weakened by third run | Required attributes not enforced; point grouping unavailable; mask URLs require separate delivery |
-| Verification result | complete | complete with 5 package defects | complete | complete; transient landmark error corrected | complete; current verifier parses the retained CVAT Datumaro archive; self-review only |
+| Verification result | complete | complete with 6 package defects, including incorrect area metadata | complete | complete; transient landmark error corrected | complete; current verifier parses the retained CVAT Datumaro archive; self-review only |
 | Status | complete | complete | complete | complete | complete |
 
 Across the five completed image-platform runs, the data supports repeatability for the same annotator. It does not measure inter-annotator agreement. The image milestone closed on 7 September 2026. CVAT video completed on 8 September and is documented below. Text closed on 10 September: 22 abstracts, 405 spans. Audio closed on 15 September: 12 clips, 323 regions and 1,185 records.

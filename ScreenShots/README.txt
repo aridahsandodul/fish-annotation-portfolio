@@ -96,7 +96,7 @@ CONTEXT_OBJECT and platform behaviour
         empty water. Nothing is wrong with it; it is what a bbox does to a
         diagonal object, and it is worth knowing before a reviewer asks.
   cvat_context_object_scale_bar_polyline.jpg
-        A context_object polyline on the scale bar.
+        A context_object polygon around the survey pole and scale bar.
   cvat_polygon_dense_vertices_polygon13.jpg
         A fish_polygon with dense vertices around the fins. Best single view of
         boundary work in the run.

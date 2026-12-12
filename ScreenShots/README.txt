@@ -1,6 +1,6 @@
 SCREENSHOTS - index. Last updated 9 December 2026 (instance numbers replaced by descriptions).
 
-Every file is named for what it PROVES, not for when it was taken. The 13 CVAT
+Every file name states what the screenshot PROVES. The 13 CVAT
 files were called Screenshot_1..13 until 5 September; they were opened one by
 one and renamed by content. Several match entries in edge_case_log.md to the
 decimal - the box dimensions in the filenames are the ones argued about there.

@@ -66,7 +66,7 @@ a forced compromise to polygon on this platform. **Bounding boxes and keypoints 
 subject."*** That is correct for instance segmentation and it **directly contradicts this project's
 own mask rule**, which is class-level:
 
-> *"This is class-level, not instance-level. Two touching fish form one continuous `fish` region.
+> *"This is class-level segmentation; instance-level separation is outside its scope. Two touching fish form one continuous `fish` region.
 > Do not attempt to separate them."* — `annotation_guidelines_v4.md`
 
 **So `09_segmentation` and `10_segmentation` do not belong in an Instance Segmentation project at
@@ -75,7 +75,7 @@ choice between **splitting a region that was deliberately not split** — changi
 tool — or **drawing it as CVAT did and violating Roboflow's own instance model.**
 
 **Roboflow does offer a Semantic Segmentation project type. It is a different project.** So the
-honest count for this portfolio on Roboflow is now **four projects, not one**: Object Detection for
+honest count for this portfolio on Roboflow is now **four projects, with one annotation type per project**: Object Detection for
 the bbox frames, Instance Segmentation for the polygon frames, Keypoint Detection for the skeleton
 frames, **and Semantic Segmentation for the mask frames.**
 
@@ -206,7 +206,7 @@ working from documentation that no longer matches the product, and said so.**
 
 **Consequence for this run, and it is a real one:** the dataset is published under **CC BY 4.0** and
 the Universe page declares the licence, **but the source attribution required by that licence has no
-public home.** Attribution is a licence condition, not a courtesy. **Outstanding, carried forward:
+public home.** Attribution is a mandatory licence condition. **Outstanding, carried forward:
 either locate the editor, raise it with Roboflow support, or place the attribution wherever the
 dataset is linked from.**
 
@@ -246,7 +246,7 @@ After publishing, the page's `meta-description` and `og:description` **still rea
 *"5 open source aquaculture-fish-segmentation images. aquaculture-fish-segmentation dataset by
 arid-dodul."* Auto-generated from the project name, unchanged by the description.
 
-**Every link preview of this URL therefore shows the generic string**, not the written description.
+**Every link preview of this URL therefore shows the generic string**, with the written description absent from the preview.
 For a dataset used as a portfolio link that is the first impression, and **it is not reachable from
 the project settings** so far as this check could determine. **Recorded as observed behaviour; the limitation's full extent remains unproven.**
 
@@ -362,7 +362,7 @@ properties of the platform.**
 |  | CVAT | Roboflow | Supervisely | Label Studio | Labelbox |
 | --- | --- | --- | --- | --- | --- |
 | Hosted / self-host / desktop | **Hosted — cvat.ai free tier** *[obs]* | **Hosted — roboflow.com** *[obs]* | **Hosted — app.supervisely.com.** Free Community tier, one-member team, admin *[obs]* | **SELF-HOSTED, LOCAL.** `pip install label-studio`, serves on `localhost:8080`, SQLite on disk. **The only locally hosted deployment among these five recorded runs.** **But it is blocked until a working Python toolchain exists** - Python was absent and had to be installed first. **CVAT, Roboflow and Supervisely used browser interfaces; Labelbox also used the Python SDK** *[obs]* | **Hosted web app, Free account, one-member Admin workspace** *[obs]* |
-| Free tier limits that actually bit | **Project cap of 1.** The video task had to be created outside any project because the image run already occupied the only slot | **Cannot be answered for this run.** A new account was auto-enrolled into a **14-day Premium Trial** — private data, no dataset size limit, Review Mode, Labeling History, RBAC, 15 credits. **On a trial the free-tier limits do not bite** *[premium trial]* | **None bit this run, and that is the finding.** All four annotation types coexist in one project; **assisted labelling is served free with no card and no setup**; five exports taken, no cap. **Roboflow gated Review Mode and Labeling History behind premium. CVAT capped projects at 1. Supervisely gated nothing this run touched** *[obs]* | **Community edition. No cap on projects, tasks or annotation volume**, and it is because there is no vendor, not generosity. **Two things ARE gated: Workspaces are Enterprise, and auto-labelling is Enterprise** *[obs]*. **A local install still asks for an email and pre-ticks a marketing opt-in** *[obs]* | **Model-assisted labeling was visible but disabled.** The ten-row manual run, ontology, batch, review, and export were allowed; volume limits were not tested *[obs/unknown]* |
+| Free tier limits that actually bit | **Project cap of 1.** The video task had to be created outside any project because the image run already occupied the only slot | **Cannot be answered for this run.** A new account was auto-enrolled into a **14-day Premium Trial** — private data, no dataset size limit, Review Mode, Labeling History, RBAC, 15 credits. **On a trial the free-tier limits do not bite** *[premium trial]* | **None bit this run, and that is the finding.** All four annotation types coexist in one project; **assisted labelling is served free with no card and no setup**; five exports taken, no cap. **Roboflow gated Review Mode and Labeling History behind premium. CVAT capped projects at 1. Supervisely gated nothing this run touched** *[obs]* | **Community edition. No cap on projects, tasks or annotation volume**, and the uncapped scope comes from having no vendor at all. **Two things ARE gated: Workspaces are Enterprise, and auto-labelling is Enterprise** *[obs]*. **A local install still asks for an email and pre-ticks a marketing opt-in** *[obs]* | **Model-assisted labeling was visible but disabled.** The ten-row manual run, ontology, batch, review, and export were allowed; volume limits were not tested *[obs/unknown]* |
 | Minutes: account → first annotatable frame | **~1 h**, mostly upload failure and skeleton-UI discovery. **<15 min on a second run** *[obs]* | **Not timed.** Setup was run as its own pass *[unknown]* | **Not timed.** Setup ran across 27–28 August as its own pass, dominated by hand-building the schema *[unknown]* | **Not timed cleanly** - the clock was blocked by a missing Python install. **Not comparable to CVAT's ~1 h, which measured UI discovery rather than toolchain setup** *[unknown]* | **Not timed cleanly. Longest setup of the five**, with role diagnosis, Catalog-to-batch staging, and manual feature attachment *[unknown]* |
 | Upload: did 1.9 MB zip work first try? | **No.** The full-size set failed; a q80 recompress to 1.9 MB (`portfolio_10_compressed.zip`) was needed before uploads were reliable | **Upload succeeded.** Whether it worked first try was not recorded *[unknown]* | **10 images imported, no upload failure recorded.** Not a like-for-like comparison — CVAT's failure was on the full-size set, and Supervisely was given the already-compressed one *[obs]* | **Yes. 10 files, ~4.5 MB, first try, no failure** *[obs]*. **Filenames rewritten with a hash prefix on ingest** - `fe2b397a-01_bbox.jpg`. **Second platform of five to sever the provenance chain; Roboflow does the same.** **BUT the original name survives inside it and in the `file_upload` field**, so matching against the other runs still works - **better than Roboflow, where the hash replaces the name** *[measured]* | **Ten rows uploaded to Catalog, then assigned to the project as a separate batch** *[obs]*. This two-stage ingest was unique in the run |
 | Label schema import (JSON? manual?) | **JSON.** Paste into Labels → Raw tab; confirms with an item count | **None. No import path exists** — `platform_schemas/roboflow_classes.md`: *"no import exists; type them in."* Classes were typed by hand *[obs]* | **NONE. Hand-built, and the scope of the check is the finding.** Definitions offers **Download Project Meta with no upload counterpart**; Ecosystem search *"project meta"* returns **2 of 311 apps, a downloader and a differ**; *"import classes"* returns **0**. **The Python API needs a token and remains untested. The supported finding is the absence of an import path in the UI and two Ecosystem searches; API feasibility remains open** *[obs]*. **CVAT took `cvat_labels.json` in one action.** **The retype was then verified character-for-character against CVAT's raw schema: class names, all 10 attribute values, ordering, per-class scoping — exact. One thing drifted: graph topology, 5 nodes correct and 0 of CVAT's 4 edges, caught before `07_keypoint` was drawn** *[measured]* | **YES - paste the labelling config into Labeling Setup -> Code.** Verified character-exact in the Visual editor: 9 labels, all 10 attribute values, correct order *[measured]*. **Ranking across five: CVAT accepts a JSON file · Label Studio accepts an XML paste · Labelbox takes a partial API path · Supervisely and Roboflow force a hand rebuild.** **The two that force a rebuild are the two where drift was found or predicted** | **Partial API path.** The SDK created reusable features, but they had to be attached to the project one by one; nested attributes survived *[obs]* |
@@ -378,7 +378,7 @@ properties of the platform.**
 | Polygon: point-density control | **Yes** — fixed point count and a Simplify toggle. **Both deliberately left off** *[obs]* | **Not encountered** *[unknown]* | **No density or simplify control found.** What exists instead is **edge snapping — points snap to the vertices and edges of neighbouring polygons, ON by default.** Toggle is `U` **in the polygon tool subpanel**, `CTRL` inverts. **Measured catch radius: under 5 px** — two polygons closed to 4.98 px without snapping *[measured]* | **`pointSize` is declarable in the config. No density, simplify or snapping control encountered** *[unknown]*. **Notable by absence: Supervisely ships edge snapping ON by default. Nothing here alters geometry behind your back** *[obs]* | No density or simplify control was recorded *[unknown]* |
 | Keypoints: occluded-point flag exists? | **Exists, never exercised** — all 10 landmarks visible, flag `2` *[untested]* | **Not exercised** — separate project type *[unknown]* | **Not found in the graph tool** *[unknown]*. Both keypoint frames had all five landmarks plainly visible, so **no case arose to force the question** — the same reason CVAT's flag went unexercised | **Not found, and there is no skeleton object to carry one** *[unknown]* | No skeleton object existed; no occluded-point flag was encountered on the independent point tools *[unknown]* |
 | Segmentation: brush quality (1–5) | **4 / 5** *[rated]* | **No brush. n/a.** `fish_mask` was a forced compromise to polygon on this platform *[obs]* | **4.5 / 5** *[rated]*. Mask Pen offers polygon-area, free-shape draw, `SHIFT` erase, Polygon Split and Bucket Fill, with three brush modes. **Manual mask on the hardest frame: 389.83 s** *[measured]* | **3.5 / 5** *[rated]*. Brush and eraser present and the two masks were completed. **No polygon-split, no bucket-fill, no brush modes** - Supervisely ships all three | Two raster masks completed and exported as local PNGs after authenticated download. **No brush-quality rating was recorded** *[measured/unknown]* |
-| Zoom/pan responsiveness at 400% | **No problem encountered**, not benchmarked *[obs]* | **Not benchmarked** *[unknown]* | **No problem encountered**, not benchmarked *[obs]* | **Not benchmarked** *[unknown]*. Zoom, fit, **brightness and contrast** all present and declared in the config, the last two on purpose - display adjustment is annotation technique here (`edge_case_log.md` entry 12) *[obs]* | Not benchmarked *[unknown]* |
+| Zoom/pan responsiveness at 400% | **No problem encountered**; unbenchmarked *[obs]* | **Not benchmarked** *[unknown]* | **No problem encountered**; unbenchmarked *[obs]* | **Not benchmarked** *[unknown]*. Zoom, fit, **brightness and contrast** all present and declared in the config, the last two on purpose - display adjustment is annotation technique here (`edge_case_log.md` entry 12) *[obs]* | Not benchmarked *[unknown]* |
 | Undo depth / reliability | **Unknown** — never stress-tested *[unknown]* | **Not stress-tested** *[unknown]* | **Unknown** — never stress-tested *[unknown]* | **Undo, redo and reset present. Never stress-tested** *[present, untested]* | Not stress-tested. A submitted row could not be emptied by deleting its last object *[obs]* |
 | Copy annotation between frames | **Unknown** — 10 different scenes, no use case arose *[unknown]* | **No use case arose** *[unknown]* | **EXISTS — `ALT+J` copies objects from the previous image, `ALT+K` copies tags.** Never used: 10 different scenes, no use case *[present, untested]*. **CVAT's equivalent was never located** *[unknown]* | **Not encountered** *[unknown]* | Not encountered. Queue navigation required submit or skip before advancing *[unknown/obs]* |
 | Assisted labelling (SAM etc.) available free? | **Yes — SAM 2.0 and SAM 3.** 52 s / 74 s from a box prompt. **IoU 0.9605** vs manual *[measured]* | **Yes, and it is the DEFAULT path** — Auto Label presented as *"Fastest"* with manual second; Smart Select recommended in-product. **Deliberately not used**; the run was manual by design *[present, untested]* | **Yes — `ClickSEG#1562523`, pre-deployed, free, no card, no setup.** **`09`: 42.10 s against 389.83 s manual = 9.26x, zero corrections** *[measured]*. **BUT IT UNDER-SEGMENTS.** IoU 0.9329 against the manual mask, **93.5% of its area**; on `10` it returned a **clean subset of CVAT's SAM 3 mask — 99.9% of ClickSEG's pixels inside SAM 3's, covering only 65.1% of it** *[measured]*. **Both accepted with zero corrections, so the shortfall was invisible at working zoom** — see Section E | **NO. The in-product automation is Enterprise** - *"instantly label large-scale datasets... in the Enterprise platform"*, on a build reading **Community** *[obs]*. **An ML backend can be connected, but that is deploying a model rather than using what ships** - Arid's 28 August rule. **Under it this platform ships nothing. CVAT ships SAM free; Supervisely ships ClickSEG free and pre-deployed.** **Consequence for the comparison: the manual-versus-assisted experiment cannot be run here at all** | **No. Model-assisted labeling was visible and disabled on the tested free tier** *[obs]* |
@@ -387,7 +387,7 @@ properties of the platform.**
 
 |  | CVAT | Roboflow | Supervisely | Label Studio | Labelbox |
 | --- | --- | --- | --- | --- | --- |
-| Built-in review/QA stage | **Exists** — stages + assignee. Never used, **solo run** *[untested]* | **Review Mode exists — PREMIUM-GATED.** Present in this run only because of the trial. **CVAT offers stages and assignees on its free tier** *[premium trial]* | **Exists — Labeling Jobs, Workforce, and a per-project QA & Stats tab. Never used, solo run** *[untested]*. **Available on the free tier without a premium gate** — the direct contrast with Roboflow | **Not encountered in Community** *[unknown]*. **But it is the only platform of five that refused an annotation with a required attribute unset** - see the enforcement row | **Yes. Initial review with approve, reject, reset, and edit was used.** The same account labeled and approved, so this proves the feature, not independent review *[obs]* |
+| Built-in review/QA stage | **Exists** — stages + assignee. Never used, **solo run** *[untested]* | **Review Mode exists — PREMIUM-GATED.** Present in this run only because of the trial. **CVAT offers stages and assignees on its free tier** *[premium trial]* | **Exists — Labeling Jobs, Workforce, and a per-project QA & Stats tab. Never used, solo run** *[untested]*. **Available on the free tier without a premium gate** — the direct contrast with Roboflow | **Not encountered in Community** *[unknown]*. **But it is the only platform of five that refused an annotation with a required attribute unset** - see the enforcement row | **Yes. Initial review with approve, reject, reset, and edit was used.** The same account labeled and approved, so this demonstrates the feature; independent review remains untested *[obs]* |
 | Can a reviewer comment on an instance? | **Exists** — Issues panel. Never opened *[untested]* | **Not encountered** *[unknown]* | **Unknown** — not encountered *[unknown]* | **Comment fields exist in the export** - `comment_count`, `unresolved_comment_count`, `comment_authors` per task. **Never exercised** *[present, untested]* | Not encountered *[unknown]* |
 | Issue tracking on frames | **Exists** — same Issues mechanism *[untested]* | **Not encountered** *[unknown]* | **Unknown** — not encountered *[unknown]* | **Not encountered** *[unknown]* | Not encountered *[unknown]* |
 | Annotation history / audit trail | **Unknown.** Note: **instance numbers are not stable identifiers to cite in one** *[unknown]* | **Labeling History exists — PREMIUM-GATED** *[premium trial]* | **Partial, and better than CVAT's on the half that was measured.** Every exported object carries **`createdAt`, `updatedAt`, `labelerLogin` and a stable numeric `id`** *[measured]*. **A Versions tab exists and was never used** *[untested]*. **CVAT's instance numbers are not stable identifiers; Supervisely's object ids are stable across five exports** *[measured]* | **The retained JSON holds the task and annotation metadata listed below, recorded by default.** Every task exports `created_at`, `updated_at`, `updated_by`, `inner_id`, `total_annotations`, `cancelled_annotations`; every annotation exports `completed_by`, `last_action`, `last_created_by`, `was_cancelled`, `ground_truth`, `draft_created_at` **and `lead_time` - the platform TIMED ALL TEN TASKS AUTOMATICALLY, with no stopwatch** *[measured]*. **A per-region `History` tab exists and was never exercised** *[present, untested]* | Workflow history and performance details exported. Deletion left gaps in the displayed object numbers, and replacements took new ones *[obs]* |
@@ -400,9 +400,9 @@ properties of the platform.**
 | --- | --- | --- | --- | --- | --- |
 | Formats offered | **Datumaro and COCO both exported and verified.** Full format list not enumerated *[obs]* | **COCO Segmentation used and verified.** Full format list not enumerated *[obs]* | **Supervisely-format JSON used and verified.** Export is an **Ecosystem app deployed to an agent** — session name, agent, app version, log level — **not a format dropdown and a download button.** Other exporters exist in the Ecosystem and were **not enumerated** *[obs]* | **Native JSON used and verified.** One export, one file, **no agent, no app version, no session to configure** - a one-file export path in this run *[obs]* | **NDJSON used.** Mask entries were authenticated URLs, so both masks were downloaded as PNG files for delivery *[measured]* |
 | COCO export correct on first try? | **No error, and silently incomplete: 28 of 30. Both skeletons dropped** *[measured]* | **Geometry: clean. 5 images, 14 annotations — `context_object` 4 · `fish_mask` 2 · `fish_polygon` 8, exact match to the project, and zero annotations missing segmentation geometry.** No silent loss of the kind CVAT's COCO produced. **Six package defects are documented, including bounding-box area stored as segmentation area** *[measured]* | **COCO not exercised** *[unknown]*. **The native export was verified instead: 30 objects across 10 frames, exact match to the project, nothing dropped, image-level tags 0 everywhere** *[measured]*. **CVAT's COCO silently lost 2 of 30 and dropped both skeletons.** **Repeatability: five exports, four consecutive comparisons, 20 unchanged frame-pairs — byte-identical every time.** **Supervisely does not cache. CVAT does** *[measured]* | **COCO not exercised** *[unknown]*. **The native JSON was verified instead: 10 frames, 37 regions, exact object counts on every frame, nothing dropped** *[measured]* | COCO was not exercised *[unknown]* |
-| Do attributes survive export? | **Datumaro yes. COCO yes, into a non-spec key** — *the data survives the file, not necessarily the reader* *[measured]* | **n/a — the platform has no attributes to lose.** That is the finding *[measured]* | **Yes, fully — and the SCHEMA travels with them.** `meta.json` carries every allowed value, `value_type`, `applicable_type` and the **per-class scoping**. **CVAT's Datumaro export declares no attributes for any class**, so a consumer can only infer the vocabulary from values that happen to appear *[measured]* | **YES, with their NAMES.** Each choice result carries `from_name` = `orientation` / `visibility` / `posture`, 29 of each *[measured]*. **This was put up for doubt and passed:** the region panel displays the tag TYPE (`Choices:`) rather than the name, **so the interface loses the attribute identity and the FILE does not.** **`indeterminate` is legal in two of the three attributes, so had the name been lost the schema would have collapsed** *[measured]* | **Yes.** All 19 fish objects carried orientation, visibility, and posture; context objects and landmarks carried none *[measured]* |
+| Do attributes survive export? | **Datumaro yes. COCO yes, into a non-spec key** — *the file retains the data; the reader may discard it* *[measured]* | **n/a — the platform has no attributes to lose.** That is the finding *[measured]* | **Yes, fully — and the SCHEMA travels with them.** `meta.json` carries every allowed value, `value_type`, `applicable_type` and the **per-class scoping**. **CVAT's Datumaro export declares no attributes for any class**, so a consumer can only infer the vocabulary from values that happen to appear *[measured]* | **YES, with their NAMES.** Each choice result carries `from_name` = `orientation` / `visibility` / `posture`, 29 of each *[measured]*. **This was put up for doubt and passed:** the region panel displays the tag TYPE (`Choices:`) rather than the name, **so the interface loses the attribute identity and the FILE does not.** **`indeterminate` is legal in two of the three attributes, so had the name been lost the schema would have collapsed** *[measured]* | **Yes.** All 19 fish objects carried orientation, visibility, and posture; context objects and landmarks carried none *[measured]* |
 | Do keypoint visibility flags survive? | **Datumaro yes. COCO n/a — skeletons dropped, yet still declared in categories** *[measured]* | **Not exercised** — keypoints not run here *[unknown]* | **No visibility flag exists on this platform to survive** *[unknown]*. **And the keypoint export is NOT self-describing:** graph nodes export as a **UUID-keyed dict carrying only `loc`** — no landmark names in the per-image file. Names and the 4 edges live **only in `meta.json`**, joined by UUID. **The single-image download carries no meta, so one keypoint frame pulled that way is five anonymous coordinates.** **The full export keeps everything through indirection.** CVAT's is self-describing: ordered `[x, y, visibility]` with the label order declared once *[measured]* | **No visibility flag exists on this platform** *[unknown]*. **And the five landmarks export as five INDEPENDENT regions with no grouping key** - nothing in the file says which five belong to one fish. **On a two-fish frame the file would be unresolvable.** CVAT exports an ordered `[x,y,visibility]` array per skeleton; Supervisely exports a node dict per graph *[measured]* | No native skeleton or grouped keypoint object. Five independent points exported; no visibility flag was established *[measured/unknown]* |
-| Export includes images or annotations only? | **Annotations only, by choice.** Option exists *[obs]* | **Both, automatically.** Images travel with the annotations rather than being an opt-in checkbox — **one of two things Roboflow got right that CVAT did not** *[obs]* | **Either — an explicit radio at export**, plus an opt-in *"fix image extension by MIME type"* which **renames files and would break filename matching against another platform's export.** Left off deliberately *[obs]* | **Annotations only.** Each result carries `original_width` and `original_height`, **which is necessary because coordinates are stored as PERCENTAGES, not pixels** - the only platform of the first four to normalise. Every figure needs the image dimensions to interpret *[measured]* | The NDJSON did not embed source images. Two raster masks were downloaded separately; source images remain in the master *[measured]* |
+| Export includes images or annotations only? | **Annotations only, by choice.** Option exists *[obs]* | **Both, automatically.** Images travel with the annotations rather than being an opt-in checkbox — **one of two things Roboflow got right that CVAT did not** *[obs]* | **Either — an explicit radio at export**, plus an opt-in *"fix image extension by MIME type"* which **renames files and would break filename matching against another platform's export.** Left off deliberately *[obs]* | **Annotations only.** Each result carries `original_width` and `original_height`, **which is necessary because coordinates are stored in PERCENTAGES and require these dimensions for pixel conversion** - the only platform of the first four to normalise. Every figure needs the image dimensions to interpret *[measured]* | The NDJSON did not embed source images. Two raster masks were downloaded separately; source images remain in the master *[measured]* |
 
 ## E. Timing (minutes, honest) - a non-comparative record
 
@@ -415,7 +415,7 @@ properties of the platform.**
 >
 > **But front-loading setup does not rescue annotation time as a comparative metric, and this needs
 > saying plainly.** One annotator repeating **the same reference set across five platforms** gets faster at the
-> images, not at the platforms. Roboflow used only the fixed five-image subset, but practice still
+> images, so each later platform inherits the practice. Roboflow used only the fixed five-image subset, but practice still
 > contaminates every later run.
 > **Practice contaminates every annotation figure after the first run, and no ordering fixes it.**
 >
@@ -494,7 +494,7 @@ platform it would have produced a figure 83% too high.**
 | `10` vs CVAT's SAM 3 mask | 29,296 px | 44,945 px | **0.6504** | **65.1%** |
 
 **On `10` the ClickSEG mask is a near-perfect SUBSET: 99.9% of its pixels fall inside the SAM 3
-mask.** It is not offset, not noisy, and not disagreeing about where the fish is. **It stops short —
+mask.** It is aligned with the other mask, noise-free, and in agreement about the fish's location. **It stops short —
 79 px of width and 56 px of height, which on a fish is the tail and the fin margins.**
 
 **And zero corrections were recorded on either frame.**
@@ -508,8 +508,7 @@ saving**, and this run has now measured its own acceptance failing.
 - **The absolute seconds are NOT comparable across platforms.** Manual went 701 s to 390 s and
   assisted 74 s to 42 s between the two runs — **both arms roughly 1.8x faster, a practice effect from 24 days on the same ten frames.** **The ratios are order-independent and
   publishable; the raw times are not.**
-- **n = 1 frame per platform for the paired comparison.** The agreement between 9.26x and 9.5x (701 / 74 = 9.47) is
-  striking, not proven.
+- **n = 1 frame per platform for the paired comparison.** The agreement between 9.26x and 9.5x (701 / 74 = 9.47) is striking and remains unproven.
 - **No ratio was carried from CVAT.** ClickSEG is not SAM: different architecture, different
   prompting paradigm. Every figure above was measured on this platform.
 
@@ -586,18 +585,16 @@ saving**, and this run has now measured its own acceptance failing.
   (SDK **7.12.0**). `client.get_user().email` **returned the account email — the key is valid** *[obs]*.
   `client.create_ontology(...)` then failed at `labelbox_ontology.py:34` with
   **`lbox.exceptions.AuthorizationError: Insufficient permissions to perform this action`** *[obs]*.
-- **The finding is a ROLE gate, with the plan excluded as the cause.** The API refused on
-  permissions, **not on quota, not on tier, and it quoted no price.** Ontology creation is a
+- **The finding is a ROLE gate, with the plan excluded as the cause.** The API refused on permissions; **quota and tier were excluded as causes, and it quoted no price.** Ontology creation is a
   workspace-level schema write; the key was issued under a **Project-lead** role. **The free-tier question
   (matrix row on free-tier limits) therefore cannot be answered from this run at all**,
   and writing "the free tier refused the schema" would be false. **The mechanism was not determined
   beyond the error string and should not be guessed at** *[unknown]*.
-- **No workaround was attempted, by instruction and on principle.** Not the UI, not a different
-  endpoint, not a retry. **A schema built by hand through the console to get past a permissions error
+- **No workaround was attempted, by instruction and on principle.** The UI, a different endpoint and a retry all remained untried. **A schema built by hand through the console to get past a permissions error
   would have measured the accommodation instead of the platform** — the same reasoning already
   applied to the Roboflow mask frames.
 - **Schema import path, recorded because it differs from all four platforms before it:** on Labelbox
-  it is **an API call**, not a file upload and not a paste. **CVAT accepts a JSON file · Label Studio
+  it is **an API call**, the only import route here. **CVAT accepts a JSON file · Label Studio
   accepts an XML paste · Supervisely and Roboflow force a hand rebuild · Labelbox is the first that
   is neither, and the first where the import path can fail on AUTHORISATION rather than on
   expressiveness** *[obs]*. **Whether it imports cleanly is still unknown** *[unknown]*.
@@ -734,7 +731,7 @@ saving**, and this run has now measured its own acceptance failing.
   the discipline matters on platforms that do not check.
 - **`context_object` carries no attributes anywhere in the export** *[obs]*. Scoping held from the
   API through the interface to the delivered file.
-- **MASKS EXPORT AS API URLS, NOT PIXELS. This is the delivery finding of the run** *[obs]*. The
+- **MASKS EXPORT AS API URLS; THE PIXEL DATA HAS TO BE DOWNLOADED FROM THEM. This is the delivery finding of the run** *[obs]*. The
   NDJSON gives `https://api.labelbox.com/api/v1/projects/.../annotations/.../index/1/mask`, which
   requires a Bearer token and dies with the account. **Left alone, the segmentation evidence would
   have been two links.** The retained private verifier downloaded them before expiry; both landed as
@@ -742,8 +739,7 @@ saving**, and this run has now measured its own acceptance failing.
   with a near fish and a distant one. **CVAT's Datumaro export carried masks as data.** **On a
   client hand-off this is the difference between shipping a deliverable and shipping a bookmark.**
 - **A REVIEW STAGE EXISTS IN THE DEFAULT WORKFLOW; CVAT, Roboflow (premium) and Supervisely offer review stages too (section C)**
-  *[obs]*. Submitted rows go to **Initial review task**, not to Done; `Done` reads 0 until a
-  reviewer approves. **Approve/Reject on `A`/`D`, with Reset and Edit**, and the review panel
+  *[obs]*. Submitted rows enter **Initial review task** with Done still pending; `Done` reads 0 until a reviewer approves. **Approve/Reject on `A`/`D`, with Reset and Edit**, and the review panel
   **groups objects by class with counts (`fish_bbox (7)`)** so a reviewer sees the count before
   opening anything. **CVAT makes you count them yourself.** Credit where it is due.
 - **THE SAME ACCOUNT LABELLED AND REVIEWED, and nothing objected** *[obs]*. No separation-of-duties
@@ -844,7 +840,7 @@ Both formats exported from the same task at the same point, 13 annotations acros
 
 **The finding is subtler than "COCO loses attributes".** It does not — CVAT writes `orientation`, `visibility` and `posture` into every COCO annotation. But it writes them into a key the COCO specification does not define. `pycocotools` and anything else built strictly to spec will parse the shapes correctly and silently ignore the attributes, and any tool that round-trips through standard COCO will drop them on write.
 
-So the data survives the *file* and may not survive the *reader*. A fidelity check that only opens the JSON and greps for the attribute names would conclude COCO is lossless here, and would be wrong about what happens downstream. Whether attributes reach a model depends on the consumer, not the export.
+So the data survives the *file* and may not survive the *reader*. A fidelity check that only opens the JSON and greps for the attribute names would conclude COCO is lossless here, and would be wrong about what happens downstream. The consumer determines whether the attributes retained in the export reach a model.
 
 **Tested at the end of the run, and confirmed — with a twist.** COCO 1.0 **silently drops skeletons**. The final export carries 28 of 30 annotations; the two missing are both `fish_keypoint`.
 
@@ -884,7 +880,7 @@ Observed results are recorded below. Unknown means the run did not establish the
 
 Dark fins against dark substrate, and fish sitting in shadow, are common in this dataset. Raising display brightness and contrast resolved structures that were genuinely unreadable at default settings — on 08_keypoint it was what finally separated the pelvic fin from the anal fin.
 
-This is annotation technique, not a workaround: adjusting the *display* changes nothing about the exported data, and declining to use it means guessing at landmarks that are actually present in the pixels.
+This annotation technique preserves the exported data: adjusting the *display* changes only its presentation, and declining to use it means guessing at landmarks already present in the pixels.
 
 Whether a platform offers these controls, and how far they go, is therefore a real quality factor. No vendor comparison publishes it.
 
@@ -922,7 +918,7 @@ The gap between those two figures is the whole argument for controlling the comp
 
 SAM took **52 s on the easy frame and 74 s on the hard one**, a 43% penalty. The manual pass on the hard frame took 701 s.
 
-Stated carefully: the human's manual time on the *easy* frame was never measured, so the interaction is **suggestive, not demonstrated**. What can be said is that the model's cost was only mildly sensitive to a boundary condition the annotator found expensive enough to dominate the session.
+Stated carefully: the human's manual time on the *easy* frame was never measured, so the interaction is **suggestive and still unproven**. What can be said is that the model's cost was only mildly sensitive to a boundary condition the annotator found expensive enough to dominate the session.
 
 ### Finding 3 — the prediction came out ambiguous, and that is the result
 
@@ -933,7 +929,7 @@ The recorded prediction was that SAM would struggle at the dark-fish-against-dar
 ### Caveats, stated plainly
 
 - The manual figure is the **first segmentation in this portfolio**. It is a learning-curve number for this run, and 9.5x (701 / 74 = 9.47) is therefore an **upper bound** on what assistance would buy a practised annotator.
-- No independent ground truth exists for either mask. All quality claims are relative agreement, not accuracy.
+- No independent ground truth exists for either mask. All quality claims describe relative agreement; accuracy remains unestablished.
 - n = 1 image for the controlled comparison.
 
 ### Where the manual time went
@@ -946,7 +942,7 @@ Approach taken: stop trying to perfect those edges and apply the **same** treatm
 
 ## Quantified agreement: manual mask versus SAM 3 mask
 
-Both masks were drawn on **09_segmentation**, the same fish, and exported together. Areas and overlaps computed by decoding the COCO RLE from the Datumaro export — measured, not estimated.
+Both masks were drawn on **09_segmentation**, the same fish, and exported together. Areas and overlaps are measurements computed by decoding the COCO RLE from the Datumaro export.
 
 Mask identity: the manual mask is the one created first in the export order, corroborated independently by the disagreement analysis below, which places the largest manual-only region exactly where the annotator had predicted overrun before any measurement was run.
 
@@ -987,7 +983,7 @@ A **96% IoU between a model's one-shot output and a first-time human annotator**
 
 ### Caveat that limits all of the above
 
-**There is no ground truth.** IoU measures agreement between two passes, not the accuracy of either. At the anal fin both may be wrong, and nothing in this analysis could distinguish that case from both being right. Every quality claim here is relative.
+**There is no ground truth.** IoU measures agreement between the two passes; either pass's accuracy remains unestablished. At the anal fin both may be wrong, and nothing in this analysis could distinguish that case from both being right. Every quality claim here is relative.
 
 ![Disagreement map](09_mask_disagreement.png)
 
@@ -1007,7 +1003,7 @@ Observed directly during this run. Three exports were taken from the same task a
 | second | 31 | 5 | 2 | `81dbaf16…` |
 | third, requested last | **28** | **3** | **1** | **`ccda2863…`** |
 
-The third export was requested *after* further edits, under a different filename, and came back **byte-identical to the first** — a state two rounds out of date. Giving the download a new name does not produce a new export; the cache is keyed on the task and format, not the filename.
+The third export was requested *after* further edits, under a different filename, and came back **byte-identical to the first** — a state two rounds out of date. Giving the download a new name does not produce a new export; the cache key is the task and format; the filename plays no part.
 
 **Why this matters more than it sounds.** Every verification check in this project runs against the export rather than the UI. A stale export means the checks describe a dataset that no longer exists, and they will pass — because the stale file is internally consistent. Nothing fails. In a delivery setting this is how a client receives last week's annotations while everyone believes they have this week's.
 
@@ -1066,7 +1062,7 @@ The completed runs showed different identifier behavior. Cite frame plus geometr
 
 ## Free-tier structural limits
 
-Discovered by hitting them, not by reading documentation.
+Each was discovered by hitting it during the runs.
 
 **CVAT caps the number of projects on the free tier.** With **one** project already in use (the
 image run), creating a second was refused outright: *"You have reached the maximum number of
@@ -1119,7 +1115,7 @@ answered from documentation. *rated* — a judgment call, with its basis stated.
 | Point-density control | **Yes** — fixed point count and a Simplify toggle. Both deliberately unused | observed |
 | Occluded-keypoint flag | **Exists, never exercised** — all 10 landmarks visible, all exported flag `2` | untested |
 | Segmentation brush | **4 / 5** | rated |
-| Zoom/pan at 400% | **No problem encountered**, not benchmarked | observed |
+| Zoom/pan at 400% | **No problem encountered**; unbenchmarked | observed |
 | Undo depth | **Unknown** — used casually, never failed, never stress-tested | unknown |
 | Copy annotation between frames | **Unknown** — 10 different scenes, nothing worth copying forward | unknown |
 | Assisted labelling on free tier | **Yes — SAM 2.0 and SAM 3.** 52 s easy frame, 74 s hard frame, IoU 0.9605 vs manual | measured |
@@ -1218,27 +1214,27 @@ One 300-frame, 10.01-second clip at 29.97 fps and 720 x 630 pixels. Six fish tra
 ## Checked export behavior
 
 - CVAT-for-video and Datumaro agree on all 762 visible boxes, frame/track identities, coordinates, and 2,286 orientation/visibility/posture values. All 20 attribute ranges in the supplied track log match.
-- XML has 765 box rows: 762 visible rows plus three outside markers. Datumaro has 300 frame items and omits the outside markers. It preserves active tracking records, not every XML field.
+- XML has 765 box rows: 762 visible rows plus three outside markers. Datumaro has 300 frame items and omits the outside markers. It preserves active tracking records with a reduced set of XML fields.
 - Log tracks 1-6 map to export IDs 0-5 in this run. All three attributes are mutable.
 - No video COCO export was supplied or tested. The source's assertion that COCO discarded all mutable attributes is not retained as a measured result.
 - The checkpoint filenames supplied with this batch are byte-identical to the dated finals. They do not preserve the earlier defective checkpoint described in the narrative.
 
 ## Workflow observations reported in the supplied log
 
-The annotator twice chose a rectangle shape when a track was intended; deletion and redraw was the recorded workaround. This describes the route tried, not proof that every conversion route is impossible. The log also reports confusion between keyframe, occluded, and outside controls, and between player-frame and object-card keyframe navigation.
+The annotator twice chose a rectangle shape when a track was intended; deletion and redraw was the recorded workaround. This describes the route tried; the feasibility of other conversion routes remains open. The log also reports confusion between keyframe, occluded, and outside controls, and between player-frame and object-card keyframe navigation.
 
 Reading an earlier checkpoint reportedly exposed an unterminated Track 1. That bad checkpoint is not retained. Its reported 119-excess-box figure is unresolved: the stated f20-f299 span has 39 more active rows than the final f20-f260 span. Do not treat 119 as a reproduced numeric finding.
 
 ## Review and limits
 
-The supplied edge-case log reports frame-by-frame review of two overlap risk zones, attribute review on every track, no fragmentation among the six IDs, and zero corrections during the final review. These are documented review outcomes, not independent accuracy measurements.
+The supplied edge-case log reports frame-by-frame review of two overlap risk zones, attribute review on every track, no fragmentation among the six IDs, and zero corrections during the final review. These are documented review outcomes; accuracy was never measured independently.
 
-The risk-zone counts reproduce at **box IoU > 0.15**: Tracks 1/2 have 37 qualifying frames within f115-f157, peak 0.2484; Tracks 2/3 have 13 within f268-f280, peak 0.3150. These are selected high-overlap frames, not all positive overlaps or all possible identity risks.
+The risk-zone counts reproduce at **box IoU > 0.15**: Tracks 1/2 have 37 qualifying frames within f115-f157, peak 0.2484; Tracks 2/3 have 13 within f268-f280, peak 0.3150. These selected high-overlap frames provide partial coverage of positive overlaps and possible identity risks.
 
-**Interpolation was not exercised.** Manual placement throughout gives no interpolation-error denominator, not a 0% error rate. Annotation timing, multi-annotator agreement, analytics, and assisted-tracking performance were not measured.
+**Interpolation was not exercised.** Manual placement throughout leaves the interpolation-error rate undefined because its denominator is absent; a 0% rate would be unsupported. Annotation timing, multi-annotator agreement, analytics, and assisted-tracking performance were not measured.
 
 ## LABEL STUDIO: TEXT AND AUDIO RUNS
 
 Text closed 10 September: 22 abstracts, 405 spans, 938 records. Audio closed 15 September: 12 clips, 323 regions, 1,185 records. [Case studies and working configurations](MODALITY_CASE_STUDIES.md) record symbol-level text selection, per-class attribute scoping, accidental audio parentID links, backchannel handling and the final 1.5-second silence-split convention.
 
-These observations extend the completed image run. Historical product behavior above is dated to the runs; it is not a claim about every current plan or version. Acoustic conclusions belong to the supplied closeout, not to structural checks alone.
+These observations extend the completed image run. Historical product behavior above is dated to the runs; it is not a claim about every current plan or version. Acoustic conclusions draw on the supplied closeout; structural checks alone leave them unestablished.

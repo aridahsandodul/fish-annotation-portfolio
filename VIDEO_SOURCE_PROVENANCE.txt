@@ -20,8 +20,7 @@ Delivered 8 September 2026: 6 tracks, 762 visible boxes and 3 outside terminator
 CVAT XML and Datumaro agree on the 762 visible annotations. Twenty logged
 attribute ranges account for all 2,286 visible-box attribute values.
 Manual placement was reported. Interpolation was not exercised and annotation
-working time was not recorded. Zero final-review corrections is a reported
-review result, not an independently established error rate.
+working time was not recorded. Zero final-review corrections is a reported review result; no error rate was independently established.
 
 Consumer notes:
 - CVAT's standard occluded flag remains 0. Use the visibility attribute:

@@ -1,6 +1,6 @@
 # Text and audio: delivery decisions
 
-Completed 15 September 2026. These are small portfolio runs under project-specific rules, not industry benchmarks.
+Completed 15 September 2026. These small portfolio runs use project-specific rules; industry benchmarking is outside their scope.
 
 ## Text: exact spans and scoped attributes
 
@@ -10,7 +10,7 @@ The [working configuration](platform_schemas/label_studio_config_text.xml) gives
 
 ### Percentage selection included punctuation
 
-Selecting a percentage at word granularity could pull in the following punctuation. The fix was symbol-level selection in the Text control. For example, the intended measurement is 26.86%, not 26.86 or 26.86%. with the sentence-ending period.
+Selecting a percentage at word granularity could pull in the following punctuation. The fix was symbol-level selection in the Text control. For example, the intended measurement is `26.86%`; `26.86` omits the percent sign, and `26.86%.` includes the sentence-ending period.
 
 **Delivery check:** compare the stored offsets with the original text substring; check missing attributes, class scoping, duplicate spans and whitespace edges. A visually plausible highlight is insufficient.
 
@@ -38,7 +38,7 @@ The [working configuration](platform_schemas/label_studio_config_audio.xml) uses
 | overlap | boundary, speech_clarity |
 | non_speech, unintelligible | boundary |
 
-First voice is speaker_a within each clip. Speaker labels are clip-local, not identities across the corpus. Accent is not a clarity defect.
+First voice is speaker_a within each clip. Speaker labels identify speakers within each clip only; corpus-wide identity is outside their scope. Accent is not a clarity defect.
 
 ### A backchannel is still a speaker event
 

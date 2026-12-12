@@ -187,7 +187,7 @@ Questions raised during production. Each one is something the guidelines don't a
 
 - Resolved cleanly under an existing rule
 - **Both labels acceptable** — the image genuinely sits on the boundary and either call is defensible. Say so rather than forcing a choice
-- **Skipped** — image quality, angle or a deformity makes the correct label unknowable. Skipping is a decision, not a failure
+- **Skipped** — image quality, angle or a deformity makes the correct label unknowable. Skipping is a valid annotation decision.
 - **Pending** — decided provisionally, flagged for review. Say what would change your mind
 
 **Guideline gap** — yes only if a reasonable annotator following the version in force could have gone the other way. That is what makes it a gap rather than a mistake.

@@ -230,8 +230,7 @@ in a way it could not recover from, and it said so.
 | 05:12 | The same fetch returns the full description |
 
 **A query-string cache-buster did not defeat it**, so the caching is server or CDN side and keyed on
-the canonical path. *"An hour ago"* is coarse, so **at least ~33 minutes is a floor, not a
-measurement.**
+the canonical path. The coarse *"An hour ago"* timestamp supports **a lower bound of ~33 minutes**.
 
 **Why this is more than an annoyance.** The dataset URL is already published elsewhere. **Anyone
 following it inside that window sees a dataset with no description at all** — precisely the
@@ -434,9 +433,7 @@ properties of the platform.**
 > absence** throughout · **Section D export fidelity** · **schema expressiveness** ·
 > **free-tier limits.** **That is where the value of this log sits, not in speed.**
 >
-> **And the one speed measurement that is genuinely clean is already here:** manual **11 min 41 s**
-> versus SAM 3 **74 s** on the same image (frame 09, 9.5x (701 / 74 = 9.47)), same annotator, same session, **IoU 0.9605.** Same
-> conditions, one variable. **That is what a defensible timing comparison looks like.**
+> **Frame 09, paired measurement:** manual 11 min 41 s versus SAM 3 74 s, same annotator, same session, IoU 0.9605. The speed-up is 9.5x (701 / 74 = 9.47).
 >
 > **CVAT's own timings: only the two segmentation figures were stopwatch-measured. Everything else is
 > recalled and marked `est`.**
@@ -685,7 +682,7 @@ saving**, and this run has now measured its own acceptance failing.
   is **submitted or skipped**. **You cannot look before you decide.** CVAT, Supervisely and Label
   Studio all allow jumping to any frame. **On a measured run this is a real constraint** — reaching
   a specific image means committing a decision on every image before it.
-- **NO SKELETON, CONFIRMED IN THE INTERFACE** *[obs]*, not only in the SDK enum as recorded above.
+- **NO SKELETON TOOL IN THE INTERFACE OR THE SDK ENUM** *[obs]*.
   The five landmarks appear as **five independent point tools on hotkeys 5–9 with nothing grouping
   them.** **Same structural failure as Label Studio, now evidenced on both at interface level.**
   `Relationships` exists as a first-class ontology section and **was not exercised** *[present, untested]*.
@@ -764,8 +761,7 @@ saving**, and this run has now measured its own acceptance failing.
   evidences nothing about review as a PRACTICE.** State it that way anywhere this is published.
 - **The instance-numbering defect reproduced a third time** *[obs]*. On `04_polygon`, the first
   object drawn on a freshly created data row was named **`fish_polygon 3`**, because two earlier
-  attempts had been deleted. **Box tool, polygon tool, fresh rows, separate sessions — it is not a
-  glitch, it is how Labelbox numbers.** Names in the export do not start at 1 and do not survive
+  attempts had been deleted. **This is how Labelbox numbers objects: the behavior repeated across box and polygon tools, fresh rows and separate sessions.** Names in the export do not start at 1 and do not survive
   deletion. **Counts and geometry are unaffected, which is why this run is still sound**, but a
   review note that says *"polygon 3 is wrong"* decays.
 - **THE PLATFORM'S OWN FEATURE LIST CONFIRMS NO SKELETON** *[obs]*. Settings → Label editor reads
@@ -926,11 +922,11 @@ The first manual-versus-assisted measurement ran on CVAT. It was later repeated 
 | **10_segmentation** — fish on pale substrate | not measured | **52 s** |
 | Corrections needed on SAM output | — | none identified at working zoom |
 
-### Finding 1 - the honest speed-up is 9.5x (701 / 74 = 9.47), not 13.5×
+### Finding 1 - the same-frame speed-up is 9.5x (701 / 74 = 9.47)
 
 The same-frame comparison on 09 gives **9.5x (701 / 74 = 9.47)**. The earlier 13.5x ratio compared manual work on 09 with assisted work on 10 and confounded frame difficulty with method.
 
-The gap between those two figures is the whole argument for controlling the comparison. A portfolio that reports 13.5× is reporting frame difficulty as if it were model performance.
+The gap between those two figures is the whole argument for controlling the comparison. A portfolio that reports 13.5x is reporting frame difficulty as if it were model performance.
 
 ### Finding 2 — difficulty costs the model far less than it costs the human
 

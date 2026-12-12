@@ -153,7 +153,7 @@ Questions raised during production. Each one is something the guidelines don't a
 | :---- |
 | ![](ScreenShots/cvat_polygon_visibility_partial_vs_full.jpg) |
 | *04_polygon: two faint fish reviewed at adjusted display settings. Both are poorly visible at default rendering and resolvable at the settings used for annotation.* |
-| **Image:** 04_polygon.jpg — two faint instances deep in the water column. **This entry records a reviewer error, not an annotator one.** |
+| **Image:** 04_polygon.jpg — two faint instances deep in the water column. **This entry records an error confined to the reviewer's assessment.** |
 | **Question:** Two small, faint fish were traced using adjusted display settings. A review performed under different settings reported them as unsupported and recommended deletion. Were they invented? |
 | **My read:** No. The review screenshots did not match the display settings used for annotation. At comparable settings, body, fin structure and an occluding root are visible. The review measured the rendering difference rather than the annotation. |
 | **Decision taken:** Both kept. Attributes settled at `orientation: lateral`, `visibility: partial` (a root genuinely crosses them), `posture: indeterminate` — the body line is not readable well enough to claim `straight`, which is the same correction made in entry 2. The reviewer's objection was withdrawn. Recorded rather than quietly dropped, because **deleting work because it was challenged, rather than because it was wrong, is how good data gets destroyed.** |
@@ -258,7 +258,7 @@ The sample contained **no elongated fish at a steep angle**. Both measurements a
 
 ## A note on instance identifiers
 
-**CVAT's displayed instance number is a position in the job's object list, not a stable identifier.** Deleting any object renumbers every object after it. Over this run four objects were deleted — two declined polygons, and two temporary measurement boxes — and every later instance shifted down by four accordingly.
+**CVAT's displayed instance number is an object's current position in the job's object list; it can change.** Deleting any object renumbers every object after it. Over this run four objects were deleted — two declined polygons, and two temporary measurement boxes — and every later instance shifted down by four accordingly.
 
 Everything in this log therefore refers to instances by **frame plus description** (species, position, or dimensions), which survives renumbering. Final instance numbers, if wanted, should be read off the last export rather than any intermediate one.
 
@@ -384,7 +384,7 @@ Track 1 has 125 frames, f136-f260, with orientation `indeterminate`, visibility 
 
 The source also reports a reviewer using sampled stills could not resolve later track portions. Sampled stills cannot independently prove identity sustained by motion. Motion can support location; it does not by itself justify identity across a gap or readable orientation/posture.
 
-**Proposed, not adopted:** distinguish locatable from describable instances and record which anatomical region prevents an attribute decision. The run remains documented under guidelines v6.0.
+**Unadopted proposal:** distinguish locatable from describable instances and record which anatomical region prevents an attribute decision. The run remains documented under guidelines v6.0.
 
 ## Entry 15: inspect the delivered tracking file
 
@@ -392,7 +392,7 @@ The source reports an unterminated Track 1 in an earlier checkpoint after confus
 
 The source's 119-excess-box claim remains unresolved: f20-f299 has 280 active frames, the final f20-f260 has 241, a difference of 39. No earlier artifact supporting 119 was supplied. It is not a verified defect count.
 
-**Proposed, not adopted:** read exported track spans, terminators, attributes, and flags before delivery. Editor appearance and export integrity are separate checks.
+**Unadopted proposal:** read exported track spans, terminators, attributes, and flags before delivery. Editor appearance and export integrity are separate checks.
 
 ## Reported final review and recalculated risk zones
 

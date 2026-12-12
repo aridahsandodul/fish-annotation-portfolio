@@ -14,7 +14,7 @@
 
 Landmarks, in fixed order: `snout`, `eye`, `dorsal_origin`, `pelvic_origin`, `tail_fork`.
 
-CVAT and Supervisely preserve a grouped skeleton. Label Studio and Labelbox represent the five landmarks as independent named points with no parent or connecting edges. Roboflow did not run the keypoint frames. These are representation differences, not permission to change the target landmarks.
+CVAT and Supervisely preserve a grouped skeleton. Label Studio and Labelbox represent the five landmarks as independent named points with no parent or connecting edges. Roboflow did not run the keypoint frames. Keep the target landmarks unchanged across these representation differences.
 
 ## Attribute values
 

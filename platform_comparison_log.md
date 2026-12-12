@@ -58,8 +58,7 @@ different route.
 
 **Decision taken for this run: one project, Instance Segmentation.** Polygons are the higher-skill
 demonstration and carry the three polygon frames (eight polygons) plus the two mask frames — `fish_mask` was already
-a forced compromise to polygon on this platform. **Bounding boxes and keypoints are not demonstrated
-on Roboflow, and that absence is the finding, not an omission.**
+a forced compromise to polygon on this platform. **Bounding boxes and keypoints are outside the demonstrated Roboflow scope; their absence is itself the finding.**
 
 ### Roboflow, second structural finding — instance model versus class-level regions
 
@@ -110,13 +109,13 @@ built to demonstrate.
 
 **`04_polygon` and `05_polygon` were both annotated. The Dataset view showed `1 - 1 of 1`.**
 **Annotation and dataset membership are separate states**, with an approval step between them, and
-**an export draws from the Dataset, not from the annotation queue.**
+**an export draws only from the Dataset; work still in the annotation queue stays out of it.**
 
 **The failure mode is silent and it is severe:** finish all five frames, export, and receive a file
 containing whatever happened to be approved. **Nothing warns you.** CVAT has no equivalent gap —
 a task's annotations are the task's annotations, and export takes what is there.
 
-**Check dataset membership before exporting, not after.**
+**Make dataset membership a pre-export check.**
 
 ### Roboflow, sixth finding — the "annotated" flag is not derived from whether annotations exist
 
@@ -161,8 +160,7 @@ or not the data is for training. **On five images the partition is meaningless**
 or similar — **but it is not optional.**
 
 **CVAT has no concept of a train/validation split**, because CVAT is an annotation tool and the split
-belongs to whoever trains the model. **On Roboflow it is structural: the unit of work is a training
-dataset, not an annotation job.**
+belongs to whoever trains the model. **On Roboflow it is structural: the unit of work is a training dataset, where CVAT's is an annotation job.**
 
 **That is the same product posture as the auto-label default and the self-materialising schema, but
 embedded in the data model rather than in the UI.** It is the strongest single piece of evidence for
@@ -176,7 +174,7 @@ Three separate signals in the first ten minutes, all pointing the same way:
 the in-product tips recommend **"Use our Smart Select tool"** · and **"Train a model early (after
 ~50 labeled images) to use Model Evaluation and Auto Label for faster labeling."**
 
-**Roboflow assumes the user is the model owner, not a contract annotator.** CVAT hands you an
+**Roboflow assumes the user owns the model; contract annotators fall outside that assumption.** CVAT hands you an
 annotation tool; **Roboflow hands you a pipeline in which manual annotation is the cold-start cost to
 be eliminated.** Neither posture is wrong. **They are aimed at different people, and only one of them
 is aimed at the person doing the labelling.**
@@ -250,8 +248,7 @@ arid-dodul."* Auto-generated from the project name, unchanged by the description
 
 **Every link preview of this URL therefore shows the generic string**, not the written description.
 For a dataset used as a portfolio link that is the first impression, and **it is not reachable from
-the project settings** so far as this check could determine. **Recorded as observed behaviour, not as
-a limitation proven exhaustive.**
+the project settings** so far as this check could determine. **Recorded as observed behaviour; the limitation's full extent remains unproven.**
 
 ### Roboflow export audit — 26 August 2026, COCO Segmentation, version v1
 
@@ -355,8 +352,7 @@ properties of the platform.**
 > invented one is a lie.
 >
 > **This does not retire Section E's rule against retrospective answers.** That rule is about
-> *timings and impressions* recalled later. **Re-reading a file you exported and counting what is in
-> it is measurement, not recall**, and it is marked `[measured]` where that is what happened.
+> *timings and impressions* recalled later. **Re-reading a file you exported and counting its contents is a direct measurement**, and it is marked `[measured]` where that is what happened.
 >
 > **Two rows were added to the export audit on 29 August from re-opening the archive**, and they are
 > below.
@@ -369,7 +365,7 @@ properties of the platform.**
 | Free tier limits that actually bit | **Project cap of 1.** The video task had to be created outside any project because the image run already occupied the only slot | **Cannot be answered for this run.** A new account was auto-enrolled into a **14-day Premium Trial** — private data, no dataset size limit, Review Mode, Labeling History, RBAC, 15 credits. **On a trial the free-tier limits do not bite** *[premium trial]* | **None bit this run, and that is the finding.** All four annotation types coexist in one project; **assisted labelling is served free with no card and no setup**; five exports taken, no cap. **Roboflow gated Review Mode and Labeling History behind premium. CVAT capped projects at 1. Supervisely gated nothing this run touched** *[obs]* | **Community edition. No cap on projects, tasks or annotation volume**, and it is because there is no vendor, not generosity. **Two things ARE gated: Workspaces are Enterprise, and auto-labelling is Enterprise** *[obs]*. **A local install still asks for an email and pre-ticks a marketing opt-in** *[obs]* | **Model-assisted labeling was visible but disabled.** The ten-row manual run, ontology, batch, review, and export were allowed; volume limits were not tested *[obs/unknown]* |
 | Minutes: account → first annotatable frame | **~1 h**, mostly upload failure and skeleton-UI discovery. **<15 min on a second run** *[obs]* | **Not timed.** Setup was run as its own pass *[unknown]* | **Not timed.** Setup ran across 27–28 August as its own pass, dominated by hand-building the schema *[unknown]* | **Not timed cleanly** - the clock was blocked by a missing Python install. **Not comparable to CVAT's ~1 h, which measured UI discovery rather than toolchain setup** *[unknown]* | **Not timed cleanly. Longest setup of the five**, with role diagnosis, Catalog-to-batch staging, and manual feature attachment *[unknown]* |
 | Upload: did 1.9 MB zip work first try? | **No.** The full-size set failed; a q80 recompress to 1.9 MB (`portfolio_10_compressed.zip`) was needed before uploads were reliable | **Upload succeeded.** Whether it worked first try was not recorded *[unknown]* | **10 images imported, no upload failure recorded.** Not a like-for-like comparison — CVAT's failure was on the full-size set, and Supervisely was given the already-compressed one *[obs]* | **Yes. 10 files, ~4.5 MB, first try, no failure** *[obs]*. **Filenames rewritten with a hash prefix on ingest** - `fe2b397a-01_bbox.jpg`. **Second platform of five to sever the provenance chain; Roboflow does the same.** **BUT the original name survives inside it and in the `file_upload` field**, so matching against the other runs still works - **better than Roboflow, where the hash replaces the name** *[measured]* | **Ten rows uploaded to Catalog, then assigned to the project as a separate batch** *[obs]*. This two-stage ingest was unique in the run |
-| Label schema import (JSON? manual?) | **JSON.** Paste into Labels → Raw tab; confirms with an item count | **None. No import path exists** — `platform_schemas/roboflow_classes.md`: *"no import exists; type them in."* Classes were typed by hand *[obs]* | **NONE. Hand-built, and the scope of the check is the finding.** Definitions offers **Download Project Meta with no upload counterpart**; Ecosystem search *"project meta"* returns **2 of 311 apps, a downloader and a differ**; *"import classes"* returns **0**. **The Python API was NOT tested — it needs a token, so the honest claim is "no path from the UI or two Ecosystem searches", not "impossible"** *[obs]*. **CVAT took `cvat_labels.json` in one action.** **The retype was then verified character-for-character against CVAT's raw schema: class names, all 10 attribute values, ordering, per-class scoping — exact. One thing drifted: graph topology, 5 nodes correct and 0 of CVAT's 4 edges, caught before `07_keypoint` was drawn** *[measured]* | **YES - paste the labelling config into Labeling Setup -> Code.** Verified character-exact in the Visual editor: 9 labels, all 10 attribute values, correct order *[measured]*. **Ranking across five: CVAT accepts a JSON file · Label Studio accepts an XML paste · Labelbox takes a partial API path · Supervisely and Roboflow force a hand rebuild.** **The two that force a rebuild are the two where drift was found or predicted** | **Partial API path.** The SDK created reusable features, but they had to be attached to the project one by one; nested attributes survived *[obs]* |
+| Label schema import (JSON? manual?) | **JSON.** Paste into Labels → Raw tab; confirms with an item count | **None. No import path exists** — `platform_schemas/roboflow_classes.md`: *"no import exists; type them in."* Classes were typed by hand *[obs]* | **NONE. Hand-built, and the scope of the check is the finding.** Definitions offers **Download Project Meta with no upload counterpart**; Ecosystem search *"project meta"* returns **2 of 311 apps, a downloader and a differ**; *"import classes"* returns **0**. **The Python API needs a token and remains untested. The supported finding is the absence of an import path in the UI and two Ecosystem searches; API feasibility remains open** *[obs]*. **CVAT took `cvat_labels.json` in one action.** **The retype was then verified character-for-character against CVAT's raw schema: class names, all 10 attribute values, ordering, per-class scoping — exact. One thing drifted: graph topology, 5 nodes correct and 0 of CVAT's 4 edges, caught before `07_keypoint` was drawn** *[measured]* | **YES - paste the labelling config into Labeling Setup -> Code.** Verified character-exact in the Visual editor: 9 labels, all 10 attribute values, correct order *[measured]*. **Ranking across five: CVAT accepts a JSON file · Label Studio accepts an XML paste · Labelbox takes a partial API path · Supervisely and Roboflow force a hand rebuild.** **The two that force a rebuild are the two where drift was found or predicted** | **Partial API path.** The SDK created reusable features, but they had to be attached to the project one by one; nested attributes survived *[obs]* |
 | Attributes supported natively? | **Yes** — 3/class, fixed dropdowns via `input_type: select` *[obs]* | **NO. None at all.** Confirmed in the export: annotation keys are `area, bbox, category_id, id, image_id, iscrowd, segmentation` — **there is no attributes key.** The three-attribute schema cannot be carried on this platform *[measured]* | **Yes — 3 tags, `value_type: oneof_string`, `applicable_type: objectsOnly`, scoped to the four fish classes. Declared scoping matches CVAT's declaration exactly** *[measured]*. **But the labelling UI ignores its own scoping**: a `context_object` offers all three tags, *"0 of 3 attached"*, every value expandable. **The setting is correct in configuration and preserved in export; only the annotation interface disregards it** *[measured]* | **YES; per-region requirements and class scoping were specified explicitly in the XML configuration.** `<Choices perRegion="true" required="true" whenLabelValue="...">`. **Per-region verified live**; **no value pre-selected, so no defaults** *[measured]*. **`whenLabelValue` SCOPES attributes to named classes and it WORKS: 29 fish-class regions carry all three, all 8 `context_object`s carry ZERO** *[measured]*. **CVAT declares scoping and Supervisely declares it and then ignores it in the UI. Per-class scoping was observed in this Label Studio configuration, paired screenshots and final export** *[measured]* | **Yes, per instance through nested classifications.** All 19 fish objects exported all three attributes; `required` was not enforced at submit *[measured]* |
 | Skeleton/keypoint template reusable? | **Untested** — exports cleanly, but only one skeleton task existed *[untested]* | **Not exercised.** Keypoint Detection is a separate project type *[unknown]* | **Yes — a class-level template with named nodes and edges, reusable by definition.** Built by hand; **the 4 edges were missing and were added 30 August before any keypoint frame was drawn.** Export carries all 5 node names and all 4 edges in `meta.json` *[measured]* | **THERE IS NO SKELETON.** `KeyPointLabels` yields **five flat, independent point labels** with no parent, no edges, no grouping. **`fish_keypoint` cannot exist** *[measured]*. **Two measured consequences.** **(1)** The three object-level attributes must be repeated on all five landmarks - **15 values per fish where CVAT and Supervisely record 3.** **(2)** **Nothing binds the five into a set: a duplicate `tail_fork` and a missing `eye` were both placed and NEITHER was flagged.** CVAT and Supervisely make that impossible - each landmark is a named slot that exists once | **No native skeleton.** Five independent point tools, with no parent or connecting edges *[measured]* |
 
@@ -391,12 +387,12 @@ properties of the platform.**
 
 |  | CVAT | Roboflow | Supervisely | Label Studio | Labelbox |
 | --- | --- | --- | --- | --- | --- |
-| Built-in review/QA stage | **Exists** — stages + assignee. Never used, **solo run** *[untested]* | **Review Mode exists — PREMIUM-GATED.** Present in this run only because of the trial. **CVAT offers stages and assignees on its free tier** *[premium trial]* | **Exists — Labeling Jobs, Workforce, and a per-project QA & Stats tab. Never used, solo run** *[untested]*. **Free tier, not premium-gated** — the direct contrast with Roboflow | **Not encountered in Community** *[unknown]*. **But it is the only platform of five that refused an annotation with a required attribute unset** - see the enforcement row | **Yes. Initial review with approve, reject, reset, and edit was used.** The same account labeled and approved, so this proves the feature, not independent review *[obs]* |
+| Built-in review/QA stage | **Exists** — stages + assignee. Never used, **solo run** *[untested]* | **Review Mode exists — PREMIUM-GATED.** Present in this run only because of the trial. **CVAT offers stages and assignees on its free tier** *[premium trial]* | **Exists — Labeling Jobs, Workforce, and a per-project QA & Stats tab. Never used, solo run** *[untested]*. **Available on the free tier without a premium gate** — the direct contrast with Roboflow | **Not encountered in Community** *[unknown]*. **But it is the only platform of five that refused an annotation with a required attribute unset** - see the enforcement row | **Yes. Initial review with approve, reject, reset, and edit was used.** The same account labeled and approved, so this proves the feature, not independent review *[obs]* |
 | Can a reviewer comment on an instance? | **Exists** — Issues panel. Never opened *[untested]* | **Not encountered** *[unknown]* | **Unknown** — not encountered *[unknown]* | **Comment fields exist in the export** - `comment_count`, `unresolved_comment_count`, `comment_authors` per task. **Never exercised** *[present, untested]* | Not encountered *[unknown]* |
 | Issue tracking on frames | **Exists** — same Issues mechanism *[untested]* | **Not encountered** *[unknown]* | **Unknown** — not encountered *[unknown]* | **Not encountered** *[unknown]* | Not encountered *[unknown]* |
 | Annotation history / audit trail | **Unknown.** Note: **instance numbers are not stable identifiers to cite in one** *[unknown]* | **Labeling History exists — PREMIUM-GATED** *[premium trial]* | **Partial, and better than CVAT's on the half that was measured.** Every exported object carries **`createdAt`, `updatedAt`, `labelerLogin` and a stable numeric `id`** *[measured]*. **A Versions tab exists and was never used** *[untested]*. **CVAT's instance numbers are not stable identifiers; Supervisely's object ids are stable across five exports** *[measured]* | **The retained JSON holds the task and annotation metadata listed below, recorded by default.** Every task exports `created_at`, `updated_at`, `updated_by`, `inner_id`, `total_annotations`, `cancelled_annotations`; every annotation exports `completed_by`, `last_action`, `last_created_by`, `was_cancelled`, `ground_truth`, `draft_created_at` **and `lead_time` - the platform TIMED ALL TEN TASKS AUTOMATICALLY, with no stopwatch** *[measured]*. **A per-region `History` tab exists and was never exercised** *[present, untested]* | Workflow history and performance details exported. Deletion left gaps in the displayed object numbers, and replacements took new ones *[obs]* |
 | Consensus / multi-annotator agreement | **Unknown** — a solo run cannot produce inter-annotator agreement *[unknown]* | **Solo run** *[unknown]* | **Unknown** — a solo run cannot produce inter-annotator agreement *[unknown]* | **Solo run** *[unknown]* | Batch-level consensus toggle present; left off in this solo run *[present, untested]* |
-| **Schema ENFORCED at submit?** | **NO.** Attributes are declared with fixed dropdowns and a `default_value`, and **nothing is checked when an annotation is saved.** The `axial` + `posture: straight` violation of guidelines v4.4 was caught **in code after export**, never by the tool *[measured]* | **n/a — there are no attributes to enforce.** That is finding #1 *[measured]* | **NO.** Class scoping is declared correctly on all three tags and **the labelling UI offers them on a `context_object` anyway**; the same `axial` + `straight` combination was accepted here too *[measured]* | **YES, and it is the only platform of five that refused an annotation with a required attribute unset.** Submitting a region with an unset required attribute is **refused, with the field named**: *"Checkbox "orientation" is required."* **And `whenLabelValue` scoping is enforced too - 29 fish regions carry all three attributes, 8 `context_object`s carry zero.** **The schema is a guard rail here, not documentation.** **One half-mark against it: the error names the ATTRIBUTE but not the REGION, so on a six-region frame finding the gap is a manual hunt. Enforcement without localisation is half a feature.** **And it validates only what it models: `required` caught a missing attribute; NOTHING caught a duplicate `tail_fork` and a missing `eye`** *[measured]* | **No.** A required attribute could be blank and submission still succeeded *[measured]* |
+| **Schema ENFORCED at submit?** | **NO.** Attributes are declared with fixed dropdowns and a `default_value`, and **nothing is checked when an annotation is saved.** The `axial` + `posture: straight` violation of guidelines v4.4 was caught **in code after export**, never by the tool *[measured]* | **n/a — there are no attributes to enforce.** That is finding #1 *[measured]* | **NO.** Class scoping is declared correctly on all three tags and **the labelling UI offers them on a `context_object` anyway**; the same `axial` + `straight` combination was accepted here too *[measured]* | **YES, and it is the only platform of five that refused an annotation with a required attribute unset.** Submitting a region with an unset required attribute is **refused, with the field named**: *"Checkbox "orientation" is required."* **And `whenLabelValue` scoping is enforced too - 29 fish regions carry all three attributes, 8 `context_object`s carry zero.** **The schema acts as an active submission guard rail here.** **One half-mark against it: the error names the ATTRIBUTE but not the REGION, so on a six-region frame finding the gap is a manual hunt. Enforcement without localisation is half a feature.** **And it validates only what it models: `required` caught a missing attribute; NOTHING caught a duplicate `tail_fork` and a missing `eye`** *[measured]* | **No.** A required attribute could be blank and submission still succeeded *[measured]* |
 
 ## D. Export
 
@@ -405,17 +401,16 @@ properties of the platform.**
 | Formats offered | **Datumaro and COCO both exported and verified.** Full format list not enumerated *[obs]* | **COCO Segmentation used and verified.** Full format list not enumerated *[obs]* | **Supervisely-format JSON used and verified.** Export is an **Ecosystem app deployed to an agent** — session name, agent, app version, log level — **not a format dropdown and a download button.** Other exporters exist in the Ecosystem and were **not enumerated** *[obs]* | **Native JSON used and verified.** One export, one file, **no agent, no app version, no session to configure** - a one-file export path in this run *[obs]* | **NDJSON used.** Mask entries were authenticated URLs, so both masks were downloaded as PNG files for delivery *[measured]* |
 | COCO export correct on first try? | **No error, and silently incomplete: 28 of 30. Both skeletons dropped** *[measured]* | **Geometry: clean. 5 images, 14 annotations — `context_object` 4 · `fish_mask` 2 · `fish_polygon` 8, exact match to the project, and zero annotations missing segmentation geometry.** No silent loss of the kind CVAT's COCO produced. **Six package defects are documented, including bounding-box area stored as segmentation area** *[measured]* | **COCO not exercised** *[unknown]*. **The native export was verified instead: 30 objects across 10 frames, exact match to the project, nothing dropped, image-level tags 0 everywhere** *[measured]*. **CVAT's COCO silently lost 2 of 30 and dropped both skeletons.** **Repeatability: five exports, four consecutive comparisons, 20 unchanged frame-pairs — byte-identical every time.** **Supervisely does not cache. CVAT does** *[measured]* | **COCO not exercised** *[unknown]*. **The native JSON was verified instead: 10 frames, 37 regions, exact object counts on every frame, nothing dropped** *[measured]* | COCO was not exercised *[unknown]* |
 | Do attributes survive export? | **Datumaro yes. COCO yes, into a non-spec key** — *the data survives the file, not necessarily the reader* *[measured]* | **n/a — the platform has no attributes to lose.** That is the finding *[measured]* | **Yes, fully — and the SCHEMA travels with them.** `meta.json` carries every allowed value, `value_type`, `applicable_type` and the **per-class scoping**. **CVAT's Datumaro export declares no attributes for any class**, so a consumer can only infer the vocabulary from values that happen to appear *[measured]* | **YES, with their NAMES.** Each choice result carries `from_name` = `orientation` / `visibility` / `posture`, 29 of each *[measured]*. **This was put up for doubt and passed:** the region panel displays the tag TYPE (`Choices:`) rather than the name, **so the interface loses the attribute identity and the FILE does not.** **`indeterminate` is legal in two of the three attributes, so had the name been lost the schema would have collapsed** *[measured]* | **Yes.** All 19 fish objects carried orientation, visibility, and posture; context objects and landmarks carried none *[measured]* |
-| Do keypoint visibility flags survive? | **Datumaro yes. COCO n/a — skeletons dropped, yet still declared in categories** *[measured]* | **Not exercised** — keypoints not run here *[unknown]* | **No visibility flag exists on this platform to survive** *[unknown]*. **And the keypoint export is NOT self-describing:** graph nodes export as a **UUID-keyed dict carrying only `loc`** — no landmark names in the per-image file. Names and the 4 edges live **only in `meta.json`**, joined by UUID. **The single-image download carries no meta, so one keypoint frame pulled that way is five anonymous coordinates.** **Indirection, not data loss — the full export keeps everything.** CVAT's is self-describing: ordered `[x, y, visibility]` with the label order declared once *[measured]* | **No visibility flag exists on this platform** *[unknown]*. **And the five landmarks export as five INDEPENDENT regions with no grouping key** - nothing in the file says which five belong to one fish. **On a two-fish frame the file would be unresolvable.** CVAT exports an ordered `[x,y,visibility]` array per skeleton; Supervisely exports a node dict per graph *[measured]* | No native skeleton or grouped keypoint object. Five independent points exported; no visibility flag was established *[measured/unknown]* |
+| Do keypoint visibility flags survive? | **Datumaro yes. COCO n/a — skeletons dropped, yet still declared in categories** *[measured]* | **Not exercised** — keypoints not run here *[unknown]* | **No visibility flag exists on this platform to survive** *[unknown]*. **And the keypoint export is NOT self-describing:** graph nodes export as a **UUID-keyed dict carrying only `loc`** — no landmark names in the per-image file. Names and the 4 edges live **only in `meta.json`**, joined by UUID. **The single-image download carries no meta, so one keypoint frame pulled that way is five anonymous coordinates.** **The full export keeps everything through indirection.** CVAT's is self-describing: ordered `[x, y, visibility]` with the label order declared once *[measured]* | **No visibility flag exists on this platform** *[unknown]*. **And the five landmarks export as five INDEPENDENT regions with no grouping key** - nothing in the file says which five belong to one fish. **On a two-fish frame the file would be unresolvable.** CVAT exports an ordered `[x,y,visibility]` array per skeleton; Supervisely exports a node dict per graph *[measured]* | No native skeleton or grouped keypoint object. Five independent points exported; no visibility flag was established *[measured/unknown]* |
 | Export includes images or annotations only? | **Annotations only, by choice.** Option exists *[obs]* | **Both, automatically.** Images travel with the annotations rather than being an opt-in checkbox — **one of two things Roboflow got right that CVAT did not** *[obs]* | **Either — an explicit radio at export**, plus an opt-in *"fix image extension by MIME type"* which **renames files and would break filename matching against another platform's export.** Left off deliberately *[obs]* | **Annotations only.** Each result carries `original_width` and `original_height`, **which is necessary because coordinates are stored as PERCENTAGES, not pixels** - the only platform of the first four to normalise. Every figure needs the image dimensions to interpret *[measured]* | The NDJSON did not embed source images. Two raster masks were downloaded separately; source images remain in the master *[measured]* |
 
-## E. Timing (minutes, honest) — a record, not a comparison
+## E. Timing (minutes, honest) - a non-comparative record
 
 > ## WHAT THIS SECTION IS, AND WHAT IT IS NOT. Method note, 26 August 2026.
 >
 > **Setup time and annotation time measure different things and are never summed here.**
 > Setup is a one-time cost dominated by first-contact friction and UI discovery. Annotation time is
-> the recurring cost. **CVAT's "~1 h setup" was mostly upload failure and hunting for the skeleton
-> control — that is a fact about onboarding, not about annotation ergonomics.**
+> the recurring cost. **CVAT's "~1 h setup" was mostly upload failure and hunting for the skeleton control; it describes onboarding, with annotation ergonomics outside its scope.**
 > **Method from Roboflow onward: set every platform up first, in its own pass, then annotate.**
 >
 > **But front-loading setup does not rescue annotation time as a comparative metric, and this needs
@@ -424,14 +419,14 @@ properties of the platform.**
 > contaminates every later run.
 > **Practice contaminates every annotation figure after the first run, and no ordering fixes it.**
 >
-> **Therefore: annotation times below are a record, not a comparison.** Read each as a **floor** for
+> **Therefore: the annotation times below are non-comparative run records.** Read each as a **floor** for
 > that platform, and read later platforms as more contaminated than earlier ones.
 > **Run order must be recorded** — without it the numbers cannot even be discounted correctly.
 >
 > **What in this document IS a clean comparison, because it is order-independent:**
 > **Section A setup friction** — every platform is genuinely first-contact · **feature presence and
 > absence** throughout · **Section D export fidelity** · **schema expressiveness** ·
-> **free-tier limits.** **That is where the value of this log sits, not in speed.**
+> **free-tier limits.** **This log's value lies in those order-independent comparisons alone.**
 >
 > **Frame 09, paired measurement:** manual 11 min 41 s versus SAM 3 74 s, same annotator, same session, IoU 0.9605. The speed-up is 9.5x (701 / 74 = 9.47).
 >
@@ -451,8 +446,7 @@ properties of the platform.**
 
 > **A correction worth recording.** An earlier draft put segmentation at *"~35 minutes for two frames."*
 > **The measured figures total about 12½.** The gap is probably the practice pass on `03_bbox`, the
-> context object and the corrections — **those belong on their own line, not folded into annotation
-> time.** The measured numbers are more accurate, more defensible, and happen to be better.
+> context object and the corrections — **those belong on a separate line outside annotation time.** The measured numbers are more accurate, more defensible, and happen to be better.
 
 ### Run order, needed to discount the timings
 
@@ -505,16 +499,14 @@ mask.** It is not offset, not noisy, and not disagreeing about where the fish is
 
 **And zero corrections were recorded on either frame.**
 
-**That is the finding, and it is about the annotator as much as the model: "zero corrections" means
-the output was ACCEPTED at working zoom, not that it was correct.** **A 35% shortfall was invisible
+**The finding concerns the annotator as much as the model: "zero corrections" means the output was ACCEPTED at working zoom; correctness needed a separate check.** **A 35% shortfall was invisible
 in the interface and visible only in the file.** **Speed without a pixel-level check is not a
 saving**, and this run has now measured its own acceptance failing.
 
 ### Caveats, stated plainly
 
 - **The absolute seconds are NOT comparable across platforms.** Manual went 701 s to 390 s and
-  assisted 74 s to 42 s between the two runs — **both arms roughly 1.8x faster, which is 24 days of
-  practice on the same ten frames, not a platform property.** **The ratios are order-independent and
+  assisted 74 s to 42 s between the two runs — **both arms roughly 1.8x faster, a practice effect from 24 days on the same ten frames.** **The ratios are order-independent and
   publishable; the raw times are not.**
 - **n = 1 frame per platform for the paired comparison.** The agreement between 9.26x and 9.5x (701 / 74 = 9.47) is
   striking, not proven.
@@ -563,7 +555,7 @@ saving**, and this run has now measured its own acceptance failing.
 - **Blocked before it began: Python was not installed.** `winget install Python.Python.3.12` first. **CVAT, Roboflow and Supervisely each needed only a browser.** For a solo annotator that is a real barrier and it is the first thing this platform says about itself.
 - **Schema went in as an XML paste and was verified character-exact** in the Visual editor: 9 labels, 10 attribute values, correct order.
 - **`fish_keypoint` CANNOT BE REPRESENTED.** `KeyPointLabels` gives five flat independent points — no parent class, no edges, no grouping. The earlier run sheet predicted *"points, no skeleton grouping"* and it is now measured.
-- **Coordinates are percentages, not pixels.** A test box read `X 44.1249014, Y 6.72802756, W 9.97528862, H 19.001157`. Comparison against the CVAT and Supervisely runs needs the image dimensions and a conversion step.
+- **Coordinates use percentage units.** A test box read `X 44.1249014, Y 6.72802756, W 9.97528862, H 19.001157`. Comparison against the CVAT and Supervisely runs needs the image dimensions and a conversion step.
 - **Filenames rewritten with a hash on ingest** — `upload/3/fe2b397a-01_bbox.jpg`. Second platform of five to do it.
 - **THE STANDOUT RESULT: it is the only platform of five that refused an annotation with a required attribute unset.** An unset required attribute is refused by name. **CVAT declares defaults and validates nothing; Supervisely declares class scoping and disregards it.** Both accepted a combination guidelines v4.4 forbids. **The recorded Label Studio submit test rejected an unset required attribute; rejection of an `axial` + `posture: straight` combination remains unverified.**
 - **And every attribute VALUE has a hotkey** — `o q w e` · `t a s` · `d f g`. Neither other platform binds beyond the label itself.
@@ -594,7 +586,7 @@ saving**, and this run has now measured its own acceptance failing.
   (SDK **7.12.0**). `client.get_user().email` **returned the account email — the key is valid** *[obs]*.
   `client.create_ontology(...)` then failed at `labelbox_ontology.py:34` with
   **`lbox.exceptions.AuthorizationError: Insufficient permissions to perform this action`** *[obs]*.
-- **This is a ROLE gate, not a plan gate, and the distinction is the finding.** The API refused on
+- **The finding is a ROLE gate, with the plan excluded as the cause.** The API refused on
   permissions, **not on quota, not on tier, and it quoted no price.** Ontology creation is a
   workspace-level schema write; the key was issued under a **Project-lead** role. **The free-tier question
   (matrix row on free-tier limits) therefore cannot be answered from this run at all**,
@@ -634,8 +626,7 @@ saving**, and this run has now measured its own acceptance failing.
   from the same account under **Admin**. **The identical script, unchanged, then printed
   `ontology id: cmtnvbs8n00j1071xchqx4ktw`** *[obs]*. **One variable changed: the role on the key.**
   That is as close to a controlled comparison as this run gets, and it settles the mechanism the
-  entry above correctly declined to guess at: **the refusal was the role, not the tier, not a quota,
-  not the account.**
+  entry above correctly declined to guess at: **the refusal was caused by the role, with tier, quota and account ruled out as causes.**
 - **THE FINDING, stated at full strength:** **Labelbox's Project-lead role authenticates and cannot
   write schema.** The SDK error says only *"Insufficient permissions to perform this action"* — **it
   names no scope, no role and no required permission**, so the diagnosis came from swapping keys
@@ -656,7 +647,7 @@ saving**, and this run has now measured its own acceptance failing.
 > frame was annotated.** One row was submitted by accident during the required-attribute test; it
 > was deleted from the batch and re-queued, so **the measured set is clean.**
 
-- **`scope=INDEX` RENDERS PER-INSTANCE. Confirmed, not assumed** *[obs]*. A drawn box carried the
+- **`scope=INDEX` RENDERS PER-INSTANCE. Confirmed by observation** *[obs]*. A drawn box carried the
   label `fish_bbox 1 (191×236)` with **`axial, full, indeterminate` attached to that object**, and
   the object appeared as its own row in the OBJECTS panel. **This closes the question
   the setup rule for this run refused to let be assumed.** Labelbox joins CVAT and Supervisely as
@@ -714,7 +705,7 @@ saving**, and this run has now measured its own acceptance failing.
   it caps at volume was not tested** *[unknown]*.
 - **CONSENSUS IS BUILT IN AND FREE, at batch level** *[present, untested]*. A **Consensus (multiple
   labels)** toggle sits in batch configuration. **Inter-annotator agreement without a plugin, which
-  CVAT's free tier has no equivalent of.** **State it as present, not as working** — it was left off
+  CVAT's free tier has no equivalent of.** **State it as present and untested** — it was left off
   for a solo run. **Beside it: "% Coverage and # Labels selections cannot be modified after batch
   creation"** — a review decision Labelbox forces before the data has been seen.
 - **WEB ONLY.** No local deployment, no self-hosting on this tier. **CVAT and Label Studio run
@@ -739,8 +730,7 @@ saving**, and this run has now measured its own acceptance failing.
   `01`, 4 polygons on `04`, 3 on `05`, and so on. **Fifth platform, same ten images, same counts after normalizing: CVAT stores 3 mask objects and 2 skeletons, Labelbox 2 masks and 10 independent points.**
 - **ALL 19 FISH OBJECTS CARRY ALL THREE ATTRIBUTES** *[obs]*. Every `fish_bbox`, `fish_polygon` and
   `fish_mask` exports `orientation`, `visibility` and `posture`. **Not one blank**, on a platform
-  that was measured earlier the same day as **not enforcing them at submit.** **That gap was closed
-  by the annotator, not by the tool** — worth saying plainly, because it is the argument for why
+  that was measured earlier the same day as **not enforcing them at submit.** **The annotator supplied the complete attributes; the tool left those requirements unenforced** — worth saying plainly, because it is the argument for why
   the discipline matters on platforms that do not check.
 - **`context_object` carries no attributes anywhere in the export** *[obs]*. Scoping held from the
   API through the interface to the delivered file.
@@ -822,7 +812,7 @@ File naming: `<platform>_A_polygon_vertices.png` · `<platform>_B_keypoints.png`
 **Missing, marked 9 December 2026:** Labelbox has no shot A file in `ScreenShots/`.
 
 **Optional, captured only when free and claimed for nothing:** schema screen, frame mid-annotation
-with attributes open, export dialog. **These show the platform, not the annotator.**
+with attributes open, export dialog. **These provide platform evidence only.**
 
 ### Why this was narrowed rather than enforced
 
@@ -830,7 +820,7 @@ with attributes open, export dialog. **These show the platform, not the annotato
 
 - **No platform ever had a set.** Supervisely was about to be the first. **A screenshot with no
   counterpart on another platform proves only that I opened the tool.**
-- **It was unachievable, not merely unmet. Roboflow forces one annotation type per project** — this
+- **Roboflow forces one annotation type per project, which made the requirement unachievable** — this
   comparison's own finding #1 — **so a matched five-shot set across platforms was never possible.**
 - **Section E of this document already refuses to publish unmeasured timings for the same reason.**
   Leaving a stated standard unmet is that defect again. **An unenforced standard costs more
@@ -972,7 +962,7 @@ Mask identity: the manual mask is the one created first in the export order, cor
 | SAM-only pixels | 1,357 (0.76% of union) |
 | Area difference | manual is **2.44% larger** |
 
-### Finding 4 — nearly all disagreement is boundary noise, not structure
+### Finding 4 - nearly all disagreement is boundary noise
 
 | Distance from the agreed boundary | Share of disagreeing pixels |
 |---|---|
@@ -1067,7 +1057,7 @@ The completed runs showed different identifier behavior. Cite frame plus geometr
 | Platform | Caches exports? | Stale export detectable from the file? |
 |---|---|---|
 | CVAT | **Yes — observed** | No, identical bytes and no warning |
-| **Roboflow** | **YES, and on a different surface — the PUBLIC PAGE, not the export.** The Universe description served stale content for **at least ~33 minutes** after saving, with a query-string cache-buster failing to defeat it *[measured]* | **The export file itself showed no caching.** The staleness was on the published page, which asserts old content as current with no pending state |
+| **Roboflow** | **YES, on a different surface: the PUBLIC PAGE. The export showed no caching.** The Universe description served stale content for **at least ~33 minutes** after saving, with a query-string cache-buster failing to defeat it *[measured]* | **The export file itself showed no caching.** The staleness was on the published page, which asserts old content as current with no pending state |
 | Supervisely | **No stale export observed across five exports** *[measured]* | Absence was not proved beyond those observations |
 | Label Studio | **One export only** *[unknown]* | Caching was not tested |
 | Labelbox | **One export only** *[unknown]* | Stale project aggregates and row state were observed; export caching was not tested |

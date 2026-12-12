@@ -28,7 +28,7 @@ The XML and Datumaro exports agree on visible counts. Twenty attribute ranges ma
 
 The annotator's log reports targeted identity review and zero final-review corrections. That is a reported review result. Structural checks cannot prove that an ID follows the correct fish; visual review is required.
 
-## Earlier interpolation plan, not exercised
+## Earlier interpolation plan: unexercised
 
 The original v6 plan proposed a maximum ten-frame keyframe interval, extra keyframes at motion/attribute changes, and an audit of corrected interpolated boxes. Manual placement superseded that workflow for this delivery.
 

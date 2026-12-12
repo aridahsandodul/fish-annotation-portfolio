@@ -59,7 +59,7 @@ Water, light shafts, sediment and bubbles are background. Never labeled.
 
 ---
 
-## Schema design: why classes and attributes, not compound labels
+## Schema design: the rationale for choosing classes and attributes over compound labels
 
 There are two ways to encode this task, and the choice has consequences worth stating before the rules that follow.
 
@@ -143,7 +143,7 @@ This exists because without it two annotators will split the same blurred instan
 
 - Trace the **visible outline** of the animal. Do not trace the imagined outline of hidden parts.
 - Include fins and tail. Exclude water visible between fin rays — follow the fin's outer edge rather than tracing every ray.
-- **Vertex density follows curvature, not a fixed count.** Place points where the outline changes direction; leave straight runs bare. As an indication and *not* a cap: a simple fusiform fish in flat profile lands around **15 to 25**; a deep-bodied fish with a forked caudal, falcate fins and a notched dorsal lands around **40 to 55**. A shape that needs 50 points to trace honestly should get 50.
+- **Vertex density follows curvature, with a variable point count.** Place points where the outline changes direction; leave straight runs bare. As an indication and *not* a cap: a simple fusiform fish in flat profile lands around **15 to 25**; a deep-bodied fish with a forked caudal, falcate fins and a notched dorsal lands around **40 to 55**. A shape that needs 50 points to trace honestly should get 50.
 - Under-vertexing to hit a budget rounds off concavities — most damagingly the caudal fork, which is the main reason a polygon beats a box on this data. It also shrinks the traced area, which silently *inflates* any area-derived figure taken from the result, including the water fraction reported below. A budget that biases your own measurement in your favour is worse than no budget.
 - A dense pile-up of points within a few pixels is a slipped click, not detail. Delete them. Over-tracing and mis-clicking are different problems and only the second is a defect.
 - Occluded fish: trace only what you can see, producing an open-looking shape. Do not bridge across the occluder.
@@ -154,7 +154,7 @@ This exists because without it two annotators will split the same blurred instan
   A boundary that follows the occluder encodes the occluder's silhouette. That is a *confidently wrong* label rather than an imprecise one, and confidently wrong labels are worse for a model than missing ones.
 
   **Bounding boxes are exempt from this test.** A box asserts location, not shape, so it tolerates occlusion a polygon cannot. This is the one place where the four annotation types genuinely need different rules, and it means an instance can legitimately be annotatable as a box and not annotatable as a polygon.
-- **A polygon requires a resolvable boundary, not merely a resolvable fish.** Blur, depth and turbidity can leave an object plainly identifiable as a fish while removing its edge entirely. Where the outline would be *estimated* rather than *observed*, count the instance instead of tracing it.
+- **A polygon requires both a resolvable fish and a resolvable boundary.** Blur, depth and turbidity can leave an object plainly identifiable as a fish while removing its edge entirely. Where the outline would be *estimated* rather than *observed*, count the instance instead of tracing it.
 
   This is independent of size: an instance can sit well above the pixel floor and still have no boundary to trace. It is also independent of the attribute threshold — a fish can carry all three attributes confidently and still have no traceable edge.
 
@@ -197,7 +197,7 @@ Five points per fish, in this order every time:
 ### Semantic segmentation (images 9 to 10)
 
 - Paint every pixel belonging to a fish as `fish`. Everything else is background.
-- **This is class-level, not instance-level.** Two touching fish form one continuous `fish` region. Do not attempt to separate them.
+- **This is class-level segmentation; instance-level separation is outside its scope.** Two touching fish form one continuous `fish` region. Do not attempt to separate them.
 - Fins included. Water visible between fin rays is background, so at the fin edge follow the fin.
 - **`context_object` is annotated wherever it appears, in every frame, using whatever shape bounds it sensibly.** It is not conditional on proximity to a fish, and not conditional on the frame's assigned annotation type. A class annotated only when convenient is worse for a downstream user than one consistently included or consistently excluded.
 - Brush and eraser at moderate size; do not chase single pixels. Consistency beats precision here.

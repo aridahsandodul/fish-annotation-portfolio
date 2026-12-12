@@ -11,7 +11,7 @@ Completed annotation work by **Arid Ahsan Dodul**. This portfolio shows the labe
 | Text | Label Studio: 22 aquaculture abstracts, 405 entity spans, 938 result records | [Text case study](MODALITY_CASE_STUDIES.md#text-exact-spans-and-scoped-attributes), working XML configuration |
 | Audio | Label Studio: 12 conversational clips, approximately 36 minutes, 323 regions, 1,185 result records | [Audio case study](MODALITY_CASE_STUDIES.md#audio-speakers-backchannels-and-silence), working XML configuration |
 
-All four runs are closed as of 15 September 2026. Counts describe delivered scope, not accuracy scores. Native video, text and audio exports are retained privately.
+All four runs are closed as of 15 September 2026. Counts describe delivered scope; accuracy was not scored. Native video, text and audio exports are retained privately.
 
 ## Start with the decisions
 

@@ -40,18 +40,18 @@ Anything this document doesn't cover is an edge case. Log it, don't guess it.
 
 Choose which image gets which type **before you start**, and write it down. Reassigning mid-run breaks the comparison.
 
-**The split applies to the `fish` class only.** It exists to demonstrate four annotation types on the same subject across five completed image platforms, and the fish are that subject. `context_object` is not part of the comparison and takes whatever shape bounds it sensibly — normally a polygon for thin or diagonal objects such as survey poles, a box for compact ones.
+**The split applies to the `fish` class only.** It exists to demonstrate four annotation types on the same subject across five completed image platforms, and the fish are that subject. `context_object` is not part of the comparison and takes whatever shape bounds it sensibly: normally a polygon for thin or diagonal objects such as survey poles, a box for compact ones.
 
-A frame's assigned type never requires a geometrically meaningless annotation. Where it appears to — a five-point fish skeleton on a light fixture, say — the rule is being applied past its scope.
+A frame's assigned type never requires a geometrically meaningless annotation. Where it appears to (a five-point fish skeleton on a light fixture, say), the rule is being applied past its scope.
 
 ---
 
 ## Classes
 
-**1. fish** — any individual fish identifiable as a fish by shape or silhouette. The delivered schema carries it as four labels, one per geometry: `fish_bbox`, `fish_polygon`, `fish_mask` and `fish_keypoint` (`SCHEMA_README.md`).
-**2. context_object** — **human-introduced objects only**: equipment, instruments, survey poles, measurement markers and scale bars.
+**1. fish**: any individual fish identifiable as a fish by shape or silhouette. The delivered schema carries it as four labels, one per geometry: `fish_bbox`, `fish_polygon`, `fish_mask` and `fish_keypoint` (`SCHEMA_README.md`).
+**2. context_object**: **human-introduced objects only**: equipment, instruments, survey poles, measurement markers and scale bars.
 
-Naturally occurring structure — mangrove root, rock, coral, sediment, vegetation — is background, however prominent it is in the frame. Class membership depends on *whether a person put it there*; *being structure* alone is insufficient. Where natural structure hides a fish, that is already recorded on the fish as `visibility`; it does not need an object of its own.
+Naturally occurring structure (mangrove root, rock, coral, sediment, vegetation) is background, however prominent it is in the frame. Class membership depends on *whether a person put it there*; *being structure* alone is insufficient. Where natural structure hides a fish, that is already recorded on the fish as `visibility`; it does not need an object of its own.
 
 `context_object` carries no attributes. The three attributes apply to `fish` only.
 
@@ -63,7 +63,7 @@ Water, light shafts, sediment and bubbles are background. Never labeled.
 
 There are two ways to encode this task, and the choice has consequences worth stating before the rules that follow.
 
-**Compound labels** put the attribute inside the label name, so a project defines labels like `fish_lateral_full_straight` and an annotator picks one. **Classes with attributes** — the design used here — defines one `fish` class (four labels in the delivered schema, one per geometry) and attaches `orientation`, `visibility` and `posture` as separate fields.
+**Compound labels** put the attribute inside the label name, so a project defines labels like `fish_lateral_full_straight` and an annotator picks one. **Classes with attributes** (the design used here) defines one `fish` class (four labels in the delivered schema, one per geometry) and attaches `orientation`, `visibility` and `posture` as separate fields.
 
 Compound labels encode the selected attribute combination in the label name. This removes separate attribute selections for those fields. Annotation speed and error rates were not compared between the two designs in this portfolio.
 
@@ -93,9 +93,9 @@ Where a platform allows attribute values to be constrained to a fixed list, cons
 
 **A part hidden by the fish's own pose is recorded in `orientation`. `visibility` records only what an external occluder or the frame edge takes away.**
 
-A tail-on fish whose head sits behind its own body is `orientation: axial`, `visibility: full` — nothing is in front of the animal, and the whole animal is in frame. In a hypothetical contrast, the same fish with a survey pole across its flank would have `visibility: partial`, whatever its orientation.
+A tail-on fish whose head sits behind its own body is `orientation: axial`, `visibility: full`; nothing is in front of the animal, and the whole animal is in frame. In a hypothetical contrast, the same fish with a survey pole across its flank would have `visibility: partial`, whatever its orientation.
 
-The two attributes answer different questions. `orientation` describes the animal's pose; `visibility` describes what the image failed to capture. Collapsing them makes both unusable — a model cannot learn pose from a field that also encodes occlusion, and cannot learn occlusion from a field that also encodes pose.
+The two attributes answer different questions. `orientation` describes the animal's pose; `visibility` describes what the image failed to capture. Collapsing them makes both unusable: a model cannot learn pose from a field that also encodes occlusion, and cannot learn occlusion from a field that also encodes pose.
 
 **Consistency check.** `orientation: lateral` and an unreadable head are contradictory: a broadside fish shows its head. If the head is missing, either the orientation is not lateral, or something external is hiding it. One of the two attributes is wrong.
 
@@ -113,7 +113,7 @@ This is stated as a hard constraint rather than a judgment call for two reasons.
 
 ### Silhouette proportions are evidence for orientation
 
-Where surface detail is unreadable — depth, turbidity, motion — the shape of the silhouette is still admissible evidence.
+Where surface detail is unreadable (depth, turbidity, motion), the shape of the silhouette is still admissible evidence.
 
 - A **markedly narrow** silhouette supports `axial`. A fish presenting its body axis to the camera is narrow by construction, so the proportions are the observation.
 - A shape with **no discernible long axis** is `indeterminate`. There is nothing to read.
@@ -142,21 +142,21 @@ This exists because without it two annotators will split the same blurred instan
 ### Polygon (images 4 to 6)
 
 - Trace the **visible outline** of the animal. Do not trace the imagined outline of hidden parts.
-- Include fins and tail. Exclude water visible between fin rays — follow the fin's outer edge rather than tracing every ray.
+- Include fins and tail. Exclude water visible between fin rays; follow the fin's outer edge rather than tracing every ray.
 - **Vertex density follows curvature, with a variable point count.** Place points where the outline changes direction; leave straight runs bare. As an indication and *not* a cap: a simple fusiform fish in flat profile lands around **15 to 25**; a deep-bodied fish with a forked caudal, falcate fins and a notched dorsal lands around **40 to 55**. A shape that needs 50 points to trace honestly should get 50.
-- Under-vertexing to hit a budget rounds off concavities — most damagingly the caudal fork, which is the main reason a polygon beats a box on this data. It also shrinks the traced area, which silently *inflates* any area-derived figure taken from the result, including the water fraction reported below. A budget that biases your own measurement in your favour is worse than no budget.
+- Under-vertexing to hit a budget rounds off concavities, most damagingly the caudal fork, which is the main reason a polygon beats a box on this data. It also shrinks the traced area, which silently *inflates* any area-derived figure taken from the result, including the water fraction reported below. A budget that biases your own measurement in your favour is worse than no budget.
 - A dense pile-up of points within a few pixels is a slipped click. Delete them. Over-tracing and mis-clicking are different problems and only the second is a defect.
 - Occluded fish: trace only what you can see, producing an open-looking shape. Do not bridge across the occluder.
 - **The boundary-ownership test (polygons and masks only).** Before tracing an occluded fish, ask what fraction of the boundary you would draw belongs to *the animal* rather than to *the thing in front of it*.
-  - **Mostly animal** — trace it, `visibility: heavy_occlusion`.
-  - **Mostly occluder** — do not annotate it. Count it, and record the reason as occluder-dominated boundary; low confidence is the wrong label here.
+  - **Mostly animal**: trace it, `visibility: heavy_occlusion`.
+  - **Mostly occluder**: do not annotate it. Count it, and record the reason as occluder-dominated boundary; low confidence is the wrong label here.
 
   A boundary that follows the occluder encodes the occluder's silhouette. That is a *confidently wrong* label rather than an imprecise one, and confidently wrong labels are worse for a model than missing ones.
 
   **Bounding boxes are exempt from this test.** A box asserts only location, so it tolerates occlusion too heavy for a polygon. This is the one place where the four annotation types genuinely need different rules, and it means an instance can legitimately be annotatable as a box and not annotatable as a polygon.
 - **A polygon requires both a resolvable fish and a resolvable boundary.** Blur, depth and turbidity can leave an object plainly identifiable as a fish while removing its edge entirely. Where the outline would be *estimated* rather than *observed*, count the instance instead of tracing it.
 
-  This is independent of size: an instance can sit well above the pixel floor and still have no boundary to trace. It is also independent of the attribute threshold — a fish can carry all three attributes confidently and still have no traceable edge.
+  This is independent of size: an instance can sit well above the pixel floor and still have no boundary to trace. It is also independent of the attribute threshold; a fish can carry all three attributes confidently and still have no traceable edge.
 
 - Minimum size rule applies as for boxes.
 
@@ -180,17 +180,17 @@ Five points per fish, in this order every time:
 |---|---|---|
 | 1 | `snout` | Foremost point of the head |
 | 2 | `eye` | Centre of the visible eye |
-| 3 | `dorsal_origin` | The dorsal fin's **anterior insertion** — see the note below |
-| 4 | `pelvic_origin` | The **pelvic** fin's anterior insertion. Not the anal fin — see below |
+| 3 | `dorsal_origin` | The dorsal fin's **anterior insertion**: see the note below |
+| 4 | `pelvic_origin` | The **pelvic** fin's anterior insertion; distinguish it from the anal fin (see below) |
 | 5 | `tail_fork` | Centre of the tail fork, or tail tip if not forked |
 
 - A hidden point remains included and marked **occluded**, with guessing excluded. If the platform has no occluded flag, record that in the comparison log.
 - If fewer than 3 of the 5 points are visible, skip the fish and log it as an edge case.
 - Order matters. Same sequence every fish, every platform.
 
-**What `origin` means.** The **anterior insertion**: the forwardmost point at which the fin enters the body, nearest the snout. *Not* the centre of the fin base, and *not* the fin's highest or outermost point. `origin` is an anatomical term of art and reads ambiguously to anyone who does not already know it; stating it plainly is what stops two annotators placing the same landmark 20% of body length apart.
+**What `origin` means.** The **anterior insertion**: the forwardmost point at which the fin enters the body, nearest the snout. The fin-base centre and the fin's highest or outermost point are excluded placements. `origin` is an anatomical term of art and reads ambiguously to anyone who does not already know it; stating it plainly is what stops two annotators placing the same landmark 20% of body length apart.
 
-**Telling the pelvic fin from the anal fin.** The pelvics are paired, sit just below and slightly behind the pectoral base — roughly beneath the dorsal origin — and are well forward. The anal fin is a single median fin further back, between the pelvics and the caudal peduncle. On pale fish in good light this is obvious. On dark-finned sparids in shadow it is not, and it is the single most likely landmark confusion in this schema.
+**Telling the pelvic fin from the anal fin.** The pelvics are paired, sit a short way below and slightly behind the pectoral base (roughly beneath the dorsal origin) and are well forward. The anal fin is a single median fin further back, between the pelvics and the caudal peduncle. On pale fish in good light this is obvious. On dark-finned sparids in shadow it is not, and it is the single most likely landmark confusion in this schema.
 
 **Known gap: there is no way to record identity uncertainty about a landmark.** The occluded flag does not cover the case where a fin is plainly visible but *which* fin it is remains uncertain. A per-point `uncertain` flag, distinct from `occluded`, would close it. It is deliberately **not** added mid-batch, because changing the schema partway through invalidates the attribute-drift comparison this run exists to produce.
 
@@ -208,7 +208,7 @@ Five points per fish, in this order every time:
 
 - Work **left to right, then top to bottom** within each frame. A consistent sweep is what makes a second-pass diff meaningful and is the cheapest defence against missed instances.
 - Let the tool number instances however it does natively. Do not fight it for a per-frame reset; it buys nothing.
-- **Do not use tool-assigned instance numbers as identifiers in documentation.** In CVAT the displayed number is a position in the object list, so deleting any object renumbers everything after it — silently, and with no warning. Any log, report or edge-case note that cites bare instance numbers captured mid-run will stop pointing at the right objects the first time something is deleted.
+- **Do not use tool-assigned instance numbers as identifiers in documentation.** In CVAT the displayed number is a position in the object list, so deleting any object renumbers everything after it, silently, and with no warning. Any log, report or edge-case note that cites bare instance numbers captured mid-run will stop pointing at the right objects the first time something is deleted.
 - Refer to instances by **frame plus description** (species, position in frame, or dimensions). Where a stable numeric identifier is genuinely needed, take it from the **final** export alone.
 
 ---
@@ -221,9 +221,9 @@ If you cannot tell its orientation, cannot judge its visibility, or cannot read 
 
 This single rule does most of the work on underwater footage, where fish farther from the camera lose detail to depth and blur. Trying to annotate every discernible shape makes the task unbounded and, worse, produces labels whose attributes are invented rather than observed. A model trained on invented attributes learns noise.
 
-**Counted and excluded are not the same thing.** A shape known to be a fish but too degraded to carry attributes is **below threshold, and counted**. A shape whose identity cannot be established at all is **excluded, and not counted** — it goes in the log's note column instead. The below-threshold figure is meant to tell a downstream team how much *fish* their model will never learn from; padding it with possible root, debris or sediment makes it useless for that purpose.
+**Counted and excluded are not the same thing.** A shape known to be a fish but too degraded to carry attributes is **below threshold, and counted**. A shape whose identity cannot be established at all is **excluded, and not counted**; it goes in the log's note column instead. The below-threshold figure is meant to tell a downstream team how much *fish* their model will never learn from; padding it with possible root, debris or sediment makes it useless for that purpose.
 
-**Record instead of annotating.** For each image, note the approximate number of below-threshold fish in the edge-case log. That count is useful information about the data — it tells a downstream team what proportion of the frame their model will never learn from — and it takes seconds rather than hours.
+**Record instead of annotating.** For each image, note the approximate number of below-threshold fish in the edge-case log. That count is useful information about the data (it tells a downstream team what proportion of the frame their model will never learn from), and it takes seconds rather than hours.
 
 **Why the threshold sits at the attributes rather than at blur or size:** inclusion depends on whether the required attributes can be assigned. This defines the intended criterion; agreement between annotators was not measured in this solo run.
 
@@ -249,7 +249,7 @@ The 12 x 12 pixel minimum still applies as a floor. In practice most sub-thresho
 
 ## Reviewing annotations
 
-**Review at display settings comparable to those used for annotation.** A reviewer working at different brightness, contrast or gamma will report well-supported annotations as unsupported — and those false defects are expensive, because the natural response to a challenge is to delete rather than defend.
+**Review at display settings comparable to those used for annotation.** A reviewer working at different brightness, contrast or gamma will report well-supported annotations as unsupported, and those false defects are expensive, because the natural response to a challenge is to delete rather than defend.
 
 - Where an annotation was produced using display adjustment, **record that with it**, so a reviewer knows to match the setting before judging it.
 - Adjusting the display is legitimate technique. It changes nothing about exported data, and refusing it means discarding signal that is genuinely present in the pixels.
@@ -310,11 +310,11 @@ partial work or a paywall into a completed-run claim.
 | 4.3 | Split responsibility between `orientation` and `visibility`: a part hidden by the fish's own pose belongs to `orientation`, a part hidden by an external occluder or the frame edge belongs to `visibility`. Added the lateral-plus-no-head consistency check, and the rationale for a four-value orientation vocabulary. | Raised as edge case 1 on the first annotated instance. v4.2 never said which attribute owned "head not visible", so two annotators could reasonably record the same fish as `visibility: full` and `visibility: partial`. The cause is a definition gap; both readings are reasonable annotations. |
 | 4.4 | `orientation: axial` now implies `posture: indeterminate`, as a checkable constraint rather than a judgment call. Silhouette proportions admitted as evidence for orientation where surface detail is unreadable. Separated "below threshold and counted" from "identity unestablished and excluded". | All three came out of frame 01_bbox during the CVAT baseline run, logged as edge cases 2 to 4. The first was found by noticing that 7 of 7 instances carried the tool's default posture value. The second was a rule already being applied consistently but never written down, which is the kind of gap that only shows up between two annotators. The third was a counting question the threshold rule had not anticipated. |
 | 4.5 | `context_object` redefined by principle (human-introduced) rather than by example, with natural habitat structure explicitly background. Added an ordering and instance-ID section; IDs persist across all frames of a task. | Raised on 02_bbox, edge case 5. The class had been defined by a list of examples that were all artificial without ever saying that was the criterion, which on mangrove footage is a coin flip between labelling nothing and labelling most of the frame. The ID and ordering conventions were being followed in practice but had never been written into this version at all. |
-| 4.6 | Polygon vertex budget replaced with curvature-driven density and indicative ranges by body type; note added that under-vertexing biases area-derived measurements. | Raised on 04_polygon, edge case 6. The 12-to-25 budget was written for a generic fusiform fish and could not be met on a carangid without rounding off the caudal fork — that is, without deleting the exact feature the polygon exists to capture. A rule that has to be broken to do the job correctly is a broken rule. |
+| 4.6 | Polygon vertex budget replaced with curvature-driven density and indicative ranges by body type; note added that under-vertexing biases area-derived measurements. | Raised on 04_polygon, edge case 6. The 12-to-25 budget was written for a generic fusiform fish and could not be met on a carangid without rounding off the caudal fork, that is, without deleting the exact feature the polygon exists to capture. A rule that has to be broken to do the job correctly is a broken rule. |
 | 4.7 | Added the boundary-ownership test for polygons and masks: an occluded instance whose traced boundary would mostly follow the occluder is counted rather than annotated. Boxes explicitly exempt. | Raised on 04_polygon, edge case 7. The threshold had been stated once and applied to all four annotation types identically, on the assumption that occlusion costs each type the same. It does not. A box asserts location and survives occlusion; a polygon asserts shape and, traced along an occluder, asserts the wrong one. |
 | 4.8 | Added the resolvable-boundary requirement for polygons, and consolidated the three distinct reasons to decline a polygon into one table. | Raised on 04_polygon, edge case 8. An instance was traced as a featureless oval around a blur and given three confident attributes, when the same visual situation four frames earlier had correctly been called indeterminate. That is attribute drift, caught in this batch's own output, on the annotation type where a wrong shape costs the most. |
 | 4.9 | Corrected the instance-ID guidance. Tool-assigned instance numbers are not stable identifiers and must not be cited in documentation; references go by frame plus description instead. | The v4.5 rationale was wrong. It claimed a per-task number identifies an instance without naming its frame. CVAT renumbers on deletion, so after four objects were removed during this run every later number had shifted by four and the references written into the edge-case log no longer pointed at the objects they described. Caught by noticing the same polygon displaying a different number an hour apart. |
-| 5.0 | Scoped the image split to the `fish` class. `context_object` no longer follows the frame's assigned annotation type. | Raised on 07_keypoint, edge case 9. Context objects had been following the frame type by habit — boxes on the bbox frames, polygons on the polygon frames — which held until the first keypoint frame, where it would have required placing `snout` and `tail_fork` on a survey pole. A rule about the experiment was being read as a rule about the frame. |
-| 5.1 | Defined `origin` explicitly as a fin's anterior insertion. Added guidance for distinguishing the pelvic fin from the anal fin. Recorded the absence of a per-point identity-uncertainty flag as a known gap, deferred to the next batch. | Raised on 08_keypoint, edge case 10. Two of five landmarks needed three rounds of correction on the best-lit fish in the set — not because the image was hard, but because `origin` was an undefined term of art and the schema assumed a pelvic/anal distinction it never stated. Both failures were definitional rather than visual, which is the kind that survives into every future batch unless written down. |
-| 5.2 | Removed the free-floating-equipment exemption from the segmentation section. `context_object` is annotated wherever it appears, unconditionally. | Raised on 09_segmentation, edge case 11. The exemption existed because a `context_object` on a segmentation frame was assumed to require a painted mask, which is slow for a thin diagonal pole. v5.0 decoupled context objects from the frame type, so the pole now takes a cheap polygon — but the exemption stayed behind after its justification had gone. An existing rule had become stale. First firing of the "two rules appear to conflict" escalation criterion. |
-| 5.3 | Added a section on reviewing annotations: review at display settings comparable to annotation; record display adjustment alongside the work; annotations are deleted for errors; questions alone leave them in place. | Raised on 04_polygon, edge case 12 — the only entry in the log recording a reviewer error rather than an annotator one. Two well-supported instances were twice reported as unsupported because review was conducted on screenshots taken at a diagnostic gamma that crushed the tones the fish occupied. The recommendation given was to delete them. |
+| 5.0 | Scoped the image split to the `fish` class. `context_object` no longer follows the frame's assigned annotation type. | Raised on 07_keypoint, edge case 9. Context objects had been following the frame type by habit (boxes on the bbox frames, polygons on the polygon frames), which held until the first keypoint frame, where it would have required placing `snout` and `tail_fork` on a survey pole. A rule about the experiment was being read as a rule about the frame. |
+| 5.1 | Defined `origin` explicitly as a fin's anterior insertion. Added guidance for distinguishing the pelvic fin from the anal fin. Recorded the absence of a per-point identity-uncertainty flag as a known gap, deferred to the next batch. | Raised on 08_keypoint, edge case 10. Two of five landmarks needed three rounds of correction on the best-lit fish in the set because `origin` was an undefined term of art and the schema assumed a pelvic/anal distinction it never stated. The image itself was clear. Both failures were definitional, which is the kind that survives into every future batch unless written down. |
+| 5.2 | Removed the free-floating-equipment exemption from the segmentation section. `context_object` is annotated wherever it appears, unconditionally. | Raised on 09_segmentation, edge case 11. The exemption existed because a `context_object` on a segmentation frame was assumed to require a painted mask, which is slow for a thin diagonal pole. v5.0 decoupled context objects from the frame type, so the pole now takes a cheap polygon, but the exemption stayed behind after its justification had gone. An existing rule had become stale. First firing of the "two rules appear to conflict" escalation criterion. |
+| 5.3 | Added a section on reviewing annotations: review at display settings comparable to annotation; record display adjustment alongside the work; annotations are deleted for errors; questions alone leave them in place. | Raised on 04_polygon, edge case 12, the only entry in the log recording a reviewer error rather than an annotator one. Two well-supported instances were twice reported as unsupported because review was conducted on screenshots taken at a diagnostic gamma that crushed the tones the fish occupied. The recommendation given was to delete them. |
